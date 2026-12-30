@@ -1,0 +1,1244 @@
+1          /* the sample tables below are each under 100 rows, so no obs= cap is needed */
+2
+3          /* sample of the binned loan tables that 2_data_prep2.sas leaves in the lib folder */
+4          libname lib ".";
+NOTE: Libref LIB was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_e67282d471644151a3b6237d1ebeb417
+5
+6          data lib.loan_data_2007_2014_train;
+7            infile datalines dsd truncover;
+8            length id 8 good_bad 8 grade $20 home_ownership $20 verification_status $20 initial_list_status $20 purpose $20 addr_state $20 term $20 emp_length $20 f_mnths_issue_d $20 f_int_rate $20 f_annual_inc $20 f_mths_since_last_delinq $20 f_dti $20 f_mths_since_last_record $20 f_mnths_earliest_cr_line $20 f_inq_last_6mths $20 f_acc_now_delinq $20;
+9            input id good_bad grade home_ownership verification_status initial_list_status purpose addr_state term emp_length f_mnths_issue_d f_int_rate f_annual_inc f_mths_since_last_delinq f_dti f_mths_since_last_record f_mnths_earliest_cr_line f_inq_last_6mths f_acc_now_delinq;
+10         datalines4;
+111        ;;;;
+112        run;
+
+NOTE: The data set LIB.LOAN_DATA_2007_2014_TRAIN has 100 observations and 19 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+113
+114        data lib.loan_data_2015_train;
+115          infile datalines dsd truncover;
+116          length id 8 good_bad 8 grade $20 home_ownership $20 verification_status $20 initial_list_status $20 purpose $20 addr_state $20 term $20 emp_length $20 f_mnths_issue_d $20 f_int_rate $20 f_annual_inc $20 f_mths_since_last_delinq $20 f_dti $20 f_mths_since_last_record $20 f_mnths_earliest_cr_line $20 f_inq_last_6mths $20 f_acc_now_delinq $20;
+117          input id good_bad grade home_ownership verification_status initial_list_status purpose addr_state term emp_length f_mnths_issue_d f_int_rate f_annual_inc f_mths_since_last_delinq f_dti f_mths_since_last_record f_mnths_earliest_cr_line f_inq_last_6mths f_acc_now_delinq;
+118        datalines4;
+179        ;;;;
+180        run;
+
+NOTE: The data set LIB.LOAN_DATA_2015_TRAIN has 60 observations and 19 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+181
+182        data lib.loan_data_2015_test;
+183          infile datalines dsd truncover;
+184          length id 8 good_bad 8 grade $20 home_ownership $20 verification_status $20 initial_list_status $20 purpose $20 addr_state $20 term $20 emp_length $20 f_mnths_issue_d $20 f_int_rate $20 f_annual_inc $20 f_mths_since_last_delinq $20 f_dti $20 f_mths_since_last_record $20 f_mnths_earliest_cr_line $20 f_inq_last_6mths $20 f_acc_now_delinq $20;
+185          input id good_bad grade home_ownership verification_status initial_list_status purpose addr_state term emp_length f_mnths_issue_d f_int_rate f_annual_inc f_mths_since_last_delinq f_dti f_mths_since_last_record f_mnths_earliest_cr_line f_inq_last_6mths f_acc_now_delinq;
+186        datalines4;
+207        ;;;;
+208        run;
+
+NOTE: The data set LIB.LOAN_DATA_2015_TEST has 20 observations and 19 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+209
+210
+211        options compress=yes;
+NOTE: Option COMPRESS changed to YES.
+212        options YEARCUTOFF=1970;
+NOTE: Option YEARCUTOFF changed to 1970.
+213        libname lib ".";
+NOTE: Libref LIB was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_e67282d471644151a3b6237d1ebeb417
+214        /* 5. 2015 */
+215        data lib.loan_data_2015; set lib.loan_data_2015_train lib.loan_data_2015_test; run;
+
+NOTE: There were 60 observations read from the data set LIB.LOAN_DATA_2015_TRAIN.
+NOTE: There were 20 observations read from the data set LIB.LOAN_DATA_2015_TEST.
+NOTE: The data set LIB.LOAN_DATA_2015 has 80 observations and 19 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+216        proc contents data=lib.loan_data_2015; run;
+NOTE: PROCEDURE CONTENTS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+217
+218        /* PSI */
+219        %macro psi (file);
+220        data temp; set lib.&file.; score=300;
+221        if addr_state = 'NY' then score = score + 4;
+222        if addr_state = 'NM_VA' then score = score + 4;
+223        if addr_state = 'OK_TN_MO_LA_MD_NC' then score = score + 5;
+224        if addr_state = 'CA' then score = score + 6;
+225        if addr_state = 'UT_KY_AZ_NJ' then score = score + 6;
+226        if addr_state = 'RI_MA_DE_SD_IN' then score = score + 8;
+227        if addr_state = 'AR_MI_PA_OH_MN' then score = score + 11;
+228        if addr_state = 'GA_WA_OR' then score = score + 15;
+229        if addr_state = 'TX' then score = score + 19;
+230        if addr_state = 'IL_CT' then score = score + 20;
+231        if addr_state = 'WI_MT' then score = score + 22;
+232        if addr_state = 'KS_SC_CO_VT_AK_MS' then score = score + 26;
+233        if addr_state = 'WV_NH_WY_DC_ME_ID' then score = score + 36;
+234        if emp_length = '7-9' then score = score + 6;
+235        if emp_length = '5-6' then score = score + 7;
+236        if emp_length = '1' then score = score + 9;
+237        if emp_length = '2-4' then score = score + 10;
+238        if emp_length = '10' then score = score + 10;
+239        if f_acc_now_delinq = '1' then score = score + 7;
+240        if f_annual_inc = '20-30K' then score = score + 1;
+241        if f_annual_inc = '30-40K' then score = score + 5;
+242        if f_annual_inc = '40-50K' then score = score + 6;
+243        if f_annual_inc = '50-60K' then score = score + 9;
+244        if f_annual_inc = '60-70K' then score = score + 18;
+245        if f_annual_inc = '70-80K' then score = score + 23;
+246        if f_annual_inc = '80-90K' then score = score + 30;
+247        if f_annual_inc = '90-100K' then score = score + 30;
+248        if f_annual_inc = '100-120K' then score = score + 36;
+249        if f_annual_inc = '140+K' then score = score + 41;
+250        if f_annual_inc = '120-140K' then score = score + 44;
+251        if f_dti = '35+' then score = score + 1;
+252        if f_dti = '21.7-22.4' then score = score + 3;
+253        if f_dti = '20.3-21.7' then score = score + 7;
+254        if f_dti = '16.1-20.3' then score = score + 8;
+255        if f_dti = '10.5-16.1' then score = score + 15;
+256        if f_dti = '0-1.4' then score = score + 19;
+257        if f_dti = '7.7-10.5' then score = score + 21;
+258        if f_dti = '1.4-3.5' then score = score + 25;
+259        if f_dti = '3.5-7.7' then score = score + 26;
+260        if f_inq_last_6mths = '3-6' then score = score + 28;
+261        if f_inq_last_6mths = '1-2' then score = score + 42;
+262        if f_inq_last_6mths = '0' then score = score + 55;
+263        if f_int_rate = '15.740-20.281' then score = score + 9;
+264        if f_int_rate = '12.025-15.740' then score = score + 25;
+265        if f_int_rate = '9.548-12.025' then score = score + 46;
+266        if f_int_rate = '0-9.548' then score = score + 73;
+267        if f_mnths_earliest_cr_line = '165-247' then score = score + 2;
+268        if f_mnths_earliest_cr_line = '248-270' then score = score + 4;
+269        if f_mnths_earliest_cr_line = '141-164' then score = score + 4;
+270        if f_mnths_earliest_cr_line = '271-352' then score = score + 7;
+271        if f_mnths_earliest_cr_line = '353+' then score = score + 9;
+272        if f_mnths_issue_d = '86+' then score = score + 7;
+273        if f_mnths_issue_d = '53-64' then score = score + 20;
+274        if f_mnths_issue_d = '49-52' then score = score + 39;
+275        if f_mnths_issue_d = '42-48' then score = score + 51;
+276        if f_mnths_issue_d = '40-41' then score = score + 67;
+277        if f_mnths_issue_d = '38-39' then score = score + 75;
+278        if f_mnths_issue_d = '0-37' then score = score + 92;
+279        if f_mths_since_last_delinq = 'MISSING' then score = score + 7;
+280        if f_mths_since_last_delinq = '57+' then score = score + 9;
+281        if f_mths_since_last_delinq = '1-4' then score = score + 9;
+282        if f_mths_since_last_delinq = '31-56' then score = score + 12;
+283        if f_mths_since_last_record = '80-86' then score = score + 26;
+284        if f_mths_since_last_record = '86+' then score = score + 27;
+285        if f_mths_since_last_record = 'MISSING' then score = score + 33;
+286        if f_mths_since_last_record = '20-31' then score = score + 38;
+287        if f_mths_since_last_record = '2-30' then score = score + 42;
+288        if f_mths_since_last_record = '31-80' then score = score + 49;
+289        if grade = 'F' then score = score + 18;
+290        if grade = 'E' then score = score + 31;
+291        if grade = 'D' then score = score + 45;
+292        if grade = 'C' then score = score + 58;
+293        if grade = 'B' then score = score + 74;
+294        if grade = 'A' then score = score + 89;
+295        if home_ownership = 'OWN' then score = score + 5;
+296        if home_ownership = 'MORTGAGE' then score = score + 8;
+297        if initial_list_status = 'w' then score = score + 4;
+298        if purpose = 'debt_consolidation' then score = score + 15;
+299        if purpose = 'OTH_MED_VAC' then score = score + 16;
+300        if purpose = 'MP_CAR_HI' then score = score + 20;
+301        if purpose = 'credit_card' then score = score + 23;
+302        if term = '36' then score = score + 6;
+303        if verification_status = 'Source Verified' then score = score + 1;
+304        if verification_status = 'Not Verified' then score = score + 6;
+305
+306        if score <= 350 then score_bin = 'score <= 350';
+307        else if score <= 400 then score_bin = 'score <= 400';
+308        else if score <= 450 then score_bin = 'score <= 450';
+309        else if score <= 500 then score_bin = 'score <= 500';
+310        else if score <= 550 then score_bin = 'score <= 550';
+311        else if score <= 600 then score_bin = 'score <= 600';
+312        else if score <= 650 then score_bin = 'score <= 650';
+313        else if score <= 700 then score_bin = 'score <= 700';
+314        else if score <= 750 then score_bin = 'score <= 750';
+315        else if score <= 800 then score_bin = 'score <= 800';
+316        else score_bin = 'score <= 850';
+317        run;
+318
+319        proc sql; select score_bin, count(*) as cnt
+320        from temp group by score_bin; quit;
+321        %mend;
+322
+323        %psi(loan_data_2007_2014_train);
+
+NOTE: There were 100 observations read from the data set LIB.LOAN_DATA_2007_2014_TRAIN.
+NOTE: The data set WORK.TEMP has 100 observations and 21 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+324        %psi(loan_data_2015);
+
+NOTE: There were 80 observations read from the data set LIB.LOAN_DATA_2015.
+NOTE: The data set WORK.TEMP has 80 observations and 21 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+325
+326        /* 6. all variable PSI */
+327        data all_var; set _null_; run;
+
+NOTE: The data set WORK.ALL_VAR has 0 observations and 0 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+328
+329        %macro psi(var);
+330        proc sql; create table train as select &var., count(*) as &var._sum
+331        from lib.loan_data_2007_2014_train group by &var.; quit;
+332        proc sql; create table test as select &var., count(*) as &var._sum
+333        from lib.loan_data_2015 group by &var.; quit;
+334        proc sql; create table temp as select a.&var., a.&var._sum as train, b.&var._sum as test
+335        from train as a left join test as b on a.&var. = b.&var.; quit;
+336        proc sql; create table temp as select *, sum(train) as sum_train, sum(test) as sum_test
+337        from temp; quit;
+338        data temp (drop=sum_train sum_test); set temp;
+339        train = train / sum_train;
+340        test = test / sum_test;
+341        psi = (train - test) * log(train / test); run;
+342        proc sql; create table temp as select sum(psi) as psi from temp; quit;
+343        data temp; format var $100.; set temp; var = "&var."; run;
+344        data all_var; set all_var temp; run;
+345        %mend;
+346        %psi(addr_state);
+NOTE: Table WORK.TRAIN created, with 2 rows and 2 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+NOTE: Table WORK.TEST created, with 2 rows and 2 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.03 seconds
+      cpu time            0.03 seconds
+      
+
+NOTE: Table WORK.TEMP created, with 2 rows and 3 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A consequence of this is a possible data integrity problem.
+NOTE: The query requires remerging summary statistics back with the original data.
+NOTE: Table WORK.TEMP created, with 2 rows and 5 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 2 observations read from the data set WORK.TEMP.
+NOTE: The data set WORK.TEMP has 2 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A consequence of this is a possible data integrity problem.
+NOTE: Table WORK.TEMP created, with 1 rows and 1 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 1 observations read from the data set WORK.TEMP.
+NOTE: The data set WORK.TEMP has 1 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 0 observations read from the data set WORK.ALL_VAR.
+NOTE: There were 1 observations read from the data set WORK.TEMP.
+NOTE: The data set WORK.ALL_VAR has 1 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+347        %psi(emp_length);
+NOTE: Table WORK.TRAIN created, with 2 rows and 2 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: Table WORK.TEST created, with 2 rows and 2 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: Table WORK.TEMP created, with 2 rows and 3 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A consequence of this is a possible data integrity problem.
+NOTE: The query requires remerging summary statistics back with the original data.
+NOTE: Table WORK.TEMP created, with 2 rows and 5 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+
+NOTE: There were 2 observations read from the data set WORK.TEMP.
+NOTE: The data set WORK.TEMP has 2 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A consequence of this is a possible data integrity problem.
+NOTE: Table WORK.TEMP created, with 1 rows and 1 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 1 observations read from the data set WORK.TEMP.
+NOTE: The data set WORK.TEMP has 1 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 1 observations read from the data set WORK.ALL_VAR.
+NOTE: There were 1 observations read from the data set WORK.TEMP.
+NOTE: The data set WORK.ALL_VAR has 2 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+348        %psi(f_acc_now_delinq);
+NOTE: Table WORK.TRAIN created, with 2 rows and 2 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: Table WORK.TEST created, with 2 rows and 2 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: Table WORK.TEMP created, with 2 rows and 3 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A consequence of this is a possible data integrity problem.
+NOTE: The query requires remerging summary statistics back with the original data.
+NOTE: Table WORK.TEMP created, with 2 rows and 5 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 2 observations read from the data set WORK.TEMP.
+NOTE: The data set WORK.TEMP has 2 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A consequence of this is a possible data integrity problem.
+NOTE: Table WORK.TEMP created, with 1 rows and 1 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 1 observations read from the data set WORK.TEMP.
+NOTE: The data set WORK.TEMP has 1 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 2 observations read from the data set WORK.ALL_VAR.
+NOTE: There were 1 observations read from the data set WORK.TEMP.
+NOTE: The data set WORK.ALL_VAR has 3 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+349        %psi(f_annual_inc);
+NOTE: Table WORK.TRAIN created, with 2 rows and 2 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: Table WORK.TEST created, with 2 rows and 2 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: Table WORK.TEMP created, with 2 rows and 3 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A consequence of this is a possible data integrity problem.
+NOTE: The query requires remerging summary statistics back with the original data.
+NOTE: Table WORK.TEMP created, with 2 rows and 5 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+
+NOTE: There were 2 observations read from the data set WORK.TEMP.
+NOTE: The data set WORK.TEMP has 2 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A consequence of this is a possible data integrity problem.
+NOTE: Table WORK.TEMP created, with 1 rows and 1 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 1 observations read from the data set WORK.TEMP.
+NOTE: The data set WORK.TEMP has 1 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 3 observations read from the data set WORK.ALL_VAR.
+NOTE: There were 1 observations read from the data set WORK.TEMP.
+NOTE: The data set WORK.ALL_VAR has 4 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+350        %psi(f_dti);
+NOTE: Table WORK.TRAIN created, with 2 rows and 2 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: Table WORK.TEST created, with 2 rows and 2 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: Table WORK.TEMP created, with 2 rows and 3 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A consequence of this is a possible data integrity problem.
+NOTE: The query requires remerging summary statistics back with the original data.
+NOTE: Table WORK.TEMP created, with 2 rows and 5 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 2 observations read from the data set WORK.TEMP.
+NOTE: The data set WORK.TEMP has 2 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A consequence of this is a possible data integrity problem.
+NOTE: Table WORK.TEMP created, with 1 rows and 1 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 1 observations read from the data set WORK.TEMP.
+NOTE: The data set WORK.TEMP has 1 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 4 observations read from the data set WORK.ALL_VAR.
+NOTE: There were 1 observations read from the data set WORK.TEMP.
+NOTE: The data set WORK.ALL_VAR has 5 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+351        %psi(f_inq_last_6mths);
+NOTE: Table WORK.TRAIN created, with 2 rows and 2 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: Table WORK.TEST created, with 2 rows and 2 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: Table WORK.TEMP created, with 2 rows and 3 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A consequence of this is a possible data integrity problem.
+NOTE: The query requires remerging summary statistics back with the original data.
+NOTE: Table WORK.TEMP created, with 2 rows and 5 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 2 observations read from the data set WORK.TEMP.
+NOTE: The data set WORK.TEMP has 2 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A consequence of this is a possible data integrity problem.
+NOTE: Table WORK.TEMP created, with 1 rows and 1 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 1 observations read from the data set WORK.TEMP.
+NOTE: The data set WORK.TEMP has 1 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 5 observations read from the data set WORK.ALL_VAR.
+NOTE: There were 1 observations read from the data set WORK.TEMP.
+NOTE: The data set WORK.ALL_VAR has 6 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+352        %psi(f_int_rate);
+NOTE: Table WORK.TRAIN created, with 2 rows and 2 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: Table WORK.TEST created, with 2 rows and 2 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: Table WORK.TEMP created, with 2 rows and 3 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A consequence of this is a possible data integrity problem.
+NOTE: The query requires remerging summary statistics back with the original data.
+NOTE: Table WORK.TEMP created, with 2 rows and 5 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 2 observations read from the data set WORK.TEMP.
+NOTE: The data set WORK.TEMP has 2 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A consequence of this is a possible data integrity problem.
+NOTE: Table WORK.TEMP created, with 1 rows and 1 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 1 observations read from the data set WORK.TEMP.
+NOTE: The data set WORK.TEMP has 1 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 6 observations read from the data set WORK.ALL_VAR.
+NOTE: There were 1 observations read from the data set WORK.TEMP.
+NOTE: The data set WORK.ALL_VAR has 7 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+353        %psi(f_mnths_earliest_cr_line);
+NOTE: Table WORK.TRAIN created, with 2 rows and 2 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: Table WORK.TEST created, with 2 rows and 2 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: Table WORK.TEMP created, with 2 rows and 3 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A consequence of this is a possible data integrity problem.
+NOTE: The query requires remerging summary statistics back with the original data.
+NOTE: Table WORK.TEMP created, with 2 rows and 5 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 2 observations read from the data set WORK.TEMP.
+NOTE: The data set WORK.TEMP has 2 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A consequence of this is a possible data integrity problem.
+NOTE: Table WORK.TEMP created, with 1 rows and 1 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 1 observations read from the data set WORK.TEMP.
+NOTE: The data set WORK.TEMP has 1 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 7 observations read from the data set WORK.ALL_VAR.
+NOTE: There were 1 observations read from the data set WORK.TEMP.
+NOTE: The data set WORK.ALL_VAR has 8 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+354        %psi(f_mnths_issue_d);
+NOTE: Table WORK.TRAIN created, with 2 rows and 2 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: Table WORK.TEST created, with 2 rows and 2 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+NOTE: Table WORK.TEMP created, with 2 rows and 3 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.03 seconds
+      cpu time            0.03 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A consequence of this is a possible data integrity problem.
+NOTE: The query requires remerging summary statistics back with the original data.
+NOTE: Table WORK.TEMP created, with 2 rows and 5 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 2 observations read from the data set WORK.TEMP.
+NOTE: The data set WORK.TEMP has 2 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A consequence of this is a possible data integrity problem.
+NOTE: Table WORK.TEMP created, with 1 rows and 1 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 1 observations read from the data set WORK.TEMP.
+NOTE: The data set WORK.TEMP has 1 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 8 observations read from the data set WORK.ALL_VAR.
+NOTE: There were 1 observations read from the data set WORK.TEMP.
+NOTE: The data set WORK.ALL_VAR has 9 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+355        %psi(f_mths_since_last_delinq);
+NOTE: Table WORK.TRAIN created, with 2 rows and 2 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: Table WORK.TEST created, with 2 rows and 2 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: Table WORK.TEMP created, with 2 rows and 3 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A consequence of this is a possible data integrity problem.
+NOTE: The query requires remerging summary statistics back with the original data.
+NOTE: Table WORK.TEMP created, with 2 rows and 5 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 2 observations read from the data set WORK.TEMP.
+NOTE: The data set WORK.TEMP has 2 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A consequence of this is a possible data integrity problem.
+NOTE: Table WORK.TEMP created, with 1 rows and 1 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 1 observations read from the data set WORK.TEMP.
+NOTE: The data set WORK.TEMP has 1 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 9 observations read from the data set WORK.ALL_VAR.
+NOTE: There were 1 observations read from the data set WORK.TEMP.
+NOTE: The data set WORK.ALL_VAR has 10 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+356        %psi(f_mths_since_last_record);
+NOTE: Table WORK.TRAIN created, with 2 rows and 2 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: Table WORK.TEST created, with 2 rows and 2 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: Table WORK.TEMP created, with 2 rows and 3 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A consequence of this is a possible data integrity problem.
+NOTE: The query requires remerging summary statistics back with the original data.
+NOTE: Table WORK.TEMP created, with 2 rows and 5 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 2 observations read from the data set WORK.TEMP.
+NOTE: The data set WORK.TEMP has 2 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A consequence of this is a possible data integrity problem.
+NOTE: Table WORK.TEMP created, with 1 rows and 1 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 1 observations read from the data set WORK.TEMP.
+NOTE: The data set WORK.TEMP has 1 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 10 observations read from the data set WORK.ALL_VAR.
+NOTE: There were 1 observations read from the data set WORK.TEMP.
+NOTE: The data set WORK.ALL_VAR has 11 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+357        %psi(grade);
+NOTE: Table WORK.TRAIN created, with 2 rows and 2 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: Table WORK.TEST created, with 2 rows and 2 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: Table WORK.TEMP created, with 2 rows and 3 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A consequence of this is a possible data integrity problem.
+NOTE: The query requires remerging summary statistics back with the original data.
+NOTE: Table WORK.TEMP created, with 2 rows and 5 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 2 observations read from the data set WORK.TEMP.
+NOTE: The data set WORK.TEMP has 2 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A consequence of this is a possible data integrity problem.
+NOTE: Table WORK.TEMP created, with 1 rows and 1 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 1 observations read from the data set WORK.TEMP.
+NOTE: The data set WORK.TEMP has 1 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 11 observations read from the data set WORK.ALL_VAR.
+NOTE: There were 1 observations read from the data set WORK.TEMP.
+NOTE: The data set WORK.ALL_VAR has 12 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+358        %psi(home_ownership);
+NOTE: Table WORK.TRAIN created, with 2 rows and 2 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: Table WORK.TEST created, with 2 rows and 2 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: Table WORK.TEMP created, with 2 rows and 3 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A consequence of this is a possible data integrity problem.
+NOTE: The query requires remerging summary statistics back with the original data.
+NOTE: Table WORK.TEMP created, with 2 rows and 5 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 2 observations read from the data set WORK.TEMP.
+NOTE: The data set WORK.TEMP has 2 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A consequence of this is a possible data integrity problem.
+NOTE: Table WORK.TEMP created, with 1 rows and 1 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 1 observations read from the data set WORK.TEMP.
+NOTE: The data set WORK.TEMP has 1 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 12 observations read from the data set WORK.ALL_VAR.
+NOTE: There were 1 observations read from the data set WORK.TEMP.
+NOTE: The data set WORK.ALL_VAR has 13 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+359        %psi(initial_list_status);
+NOTE: Table WORK.TRAIN created, with 2 rows and 2 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: Table WORK.TEST created, with 2 rows and 2 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: Table WORK.TEMP created, with 2 rows and 3 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A consequence of this is a possible data integrity problem.
+NOTE: The query requires remerging summary statistics back with the original data.
+NOTE: Table WORK.TEMP created, with 2 rows and 5 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+
+NOTE: There were 2 observations read from the data set WORK.TEMP.
+NOTE: The data set WORK.TEMP has 2 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A consequence of this is a possible data integrity problem.
+NOTE: Table WORK.TEMP created, with 1 rows and 1 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 1 observations read from the data set WORK.TEMP.
+NOTE: The data set WORK.TEMP has 1 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 13 observations read from the data set WORK.ALL_VAR.
+NOTE: There were 1 observations read from the data set WORK.TEMP.
+NOTE: The data set WORK.ALL_VAR has 14 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+360        %psi(purpose);
+NOTE: Table WORK.TRAIN created, with 2 rows and 2 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: Table WORK.TEST created, with 2 rows and 2 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: Table WORK.TEMP created, with 2 rows and 3 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A consequence of this is a possible data integrity problem.
+NOTE: The query requires remerging summary statistics back with the original data.
+NOTE: Table WORK.TEMP created, with 2 rows and 5 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 2 observations read from the data set WORK.TEMP.
+NOTE: The data set WORK.TEMP has 2 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A consequence of this is a possible data integrity problem.
+NOTE: Table WORK.TEMP created, with 1 rows and 1 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 1 observations read from the data set WORK.TEMP.
+NOTE: The data set WORK.TEMP has 1 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 14 observations read from the data set WORK.ALL_VAR.
+NOTE: There were 1 observations read from the data set WORK.TEMP.
+NOTE: The data set WORK.ALL_VAR has 15 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+361        %psi(term);
+NOTE: Table WORK.TRAIN created, with 2 rows and 2 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: Table WORK.TEST created, with 2 rows and 2 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: Table WORK.TEMP created, with 2 rows and 3 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A consequence of this is a possible data integrity problem.
+NOTE: The query requires remerging summary statistics back with the original data.
+NOTE: Table WORK.TEMP created, with 2 rows and 5 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 2 observations read from the data set WORK.TEMP.
+NOTE: The data set WORK.TEMP has 2 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A consequence of this is a possible data integrity problem.
+NOTE: Table WORK.TEMP created, with 1 rows and 1 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 1 observations read from the data set WORK.TEMP.
+NOTE: The data set WORK.TEMP has 1 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 15 observations read from the data set WORK.ALL_VAR.
+NOTE: There were 1 observations read from the data set WORK.TEMP.
+NOTE: The data set WORK.ALL_VAR has 16 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+362        %psi(verification_status);
+NOTE: Table WORK.TRAIN created, with 2 rows and 2 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: Table WORK.TEST created, with 2 rows and 2 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: Table WORK.TEMP created, with 2 rows and 3 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A consequence of this is a possible data integrity problem.
+NOTE: The query requires remerging summary statistics back with the original data.
+NOTE: Table WORK.TEMP created, with 2 rows and 5 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 2 observations read from the data set WORK.TEMP.
+NOTE: The data set WORK.TEMP has 2 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A consequence of this is a possible data integrity problem.
+NOTE: Table WORK.TEMP created, with 1 rows and 1 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 1 observations read from the data set WORK.TEMP.
+NOTE: The data set WORK.TEMP has 1 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 16 observations read from the data set WORK.ALL_VAR.
+NOTE: There were 1 observations read from the data set WORK.TEMP.
+NOTE: The data set WORK.ALL_VAR has 17 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

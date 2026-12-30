@@ -1,0 +1,234 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /* sample of the split loan tables the earlier steps leave in the lib folder */
+4          libname lib ".";
+NOTE: Libref LIB was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_75a50549260d4dc0b6e7dc2e8fcad57f
+5
+6          data lib.loan_data_2007_2014_train;
+7            infile datalines dsd truncover;
+8            length id 8 loan_status $40 funded_amnt 8 mths_since_last_delinq 8 mths_since_last_record 8 recoveries 8 total_rec_prncp 8;
+9            input id loan_status funded_amnt mths_since_last_delinq mths_since_last_record recoveries total_rec_prncp;
+10         datalines4;
+90         ;;;;
+91         run;
+
+NOTE: The data set LIB.LOAN_DATA_2007_2014_TRAIN has 79 observations and 7 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+92
+93         data lib.loan_data_2007_2014_test;
+94           infile datalines dsd truncover;
+95           length id 8 loan_status $40 funded_amnt 8 mths_since_last_delinq 8 mths_since_last_record 8 recoveries 8 total_rec_prncp 8;
+96           input id loan_status funded_amnt mths_since_last_delinq mths_since_last_record recoveries total_rec_prncp;
+97         datalines4;
+118        ;;;;
+119        run;
+
+NOTE: The data set LIB.LOAN_DATA_2007_2014_TEST has 20 observations and 7 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+120
+121        data lib.loan_data_2015_train;
+122          infile datalines dsd truncover;
+123          length id 8 loan_status $40 funded_amnt 8 mths_since_last_delinq 8 mths_since_last_record 8 recoveries 8 total_rec_prncp 8;
+124          input id loan_status funded_amnt mths_since_last_delinq mths_since_last_record recoveries total_rec_prncp;
+125        datalines4;
+205        ;;;;
+206        run;
+
+NOTE: The data set LIB.LOAN_DATA_2015_TRAIN has 79 observations and 7 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+207
+208        data lib.loan_data_2015_test;
+209          infile datalines dsd truncover;
+210          length id 8 loan_status $40 funded_amnt 8 mths_since_last_delinq 8 mths_since_last_record 8 recoveries 8 total_rec_prncp 8;
+211          input id loan_status funded_amnt mths_since_last_delinq mths_since_last_record recoveries total_rec_prncp;
+212        datalines4;
+233        ;;;;
+234        run;
+
+NOTE: The data set LIB.LOAN_DATA_2015_TEST has 20 observations and 7 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+235
+236
+237        options compress=yes;
+NOTE: Option COMPRESS changed to YES.
+238        options YEARCUTOFF=1970;
+NOTE: Option YEARCUTOFF changed to 1970.
+239        libname lib ".";
+NOTE: Libref LIB was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_75a50549260d4dc0b6e7dc2e8fcad57f
+240        proc contents data=lib.loan_data_2007_2014_train; run;
+NOTE: PROCEDURE CONTENTS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+241
+242        %macro lgd_ead(file);
+243        /* 1. charge-off population  */
+244        data temp; set lib.&file.;
+245        if loan_status in ('Charged Off','Does not meet the credit policy. Status:Charged Off');
+246        if mths_since_last_delinq eq . then mths_since_last_delinq = 0;
+247        if mths_since_last_record = . then mths_since_last_record = 0; run;
+248
+249        /* 2. dependent for LGD */
+250        data temp; set temp;
+251        recovery_rate = recoveries / funded_amnt;
+252        if recovery_rate > 1 then recovery_rate = 1;
+253        if recovery_rate < 0 then recovery_rate = 0;
+254        if recovery_rate eq 0 then recovery_rate_0_1 = 0; else recovery_rate_0_1 = 1; run;
+255
+256        /* 3. dependent for EAD */
+257        data lib.&file._le; set temp;
+258        ccf = (funded_amnt - total_rec_prncp)/funded_amnt;
+259        if ccf > 1 then ccf = 1;
+260        if ccf < 0 then ccf = 0; run;
+261
+262        /* 4. distribution of dependent */
+263        proc means data=lib.&file._le n min p5 p10 q1 median q3 p90 p95 max;
+264        var recovery_rate ccf; run;
+265        %mend;
+266
+267        %lgd_ead(loan_data_2007_2014_train);
+
+NOTE: There were 79 observations read from the data set LIB.LOAN_DATA_2007_2014_TRAIN.
+NOTE: The data set WORK.TEMP has 15 observations and 7 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 15 observations read from the data set WORK.TEMP.
+NOTE: The data set WORK.TEMP has 15 observations and 9 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 15 observations read from the data set WORK.TEMP.
+NOTE: The data set LIB.LOAN_DATA_2007_2014_TRAIN_LE has 15 observations and 10 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: There were 15 observations read from the data set LIB.LOAN_DATA_2007_2014_TRAIN_LE.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+268        %lgd_ead(loan_data_2007_2014_test);
+
+NOTE: There were 20 observations read from the data set LIB.LOAN_DATA_2007_2014_TEST.
+NOTE: The data set WORK.TEMP has 3 observations and 7 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 3 observations read from the data set WORK.TEMP.
+NOTE: The data set WORK.TEMP has 3 observations and 9 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 3 observations read from the data set WORK.TEMP.
+NOTE: The data set LIB.LOAN_DATA_2007_2014_TEST_LE has 3 observations and 10 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: There were 3 observations read from the data set LIB.LOAN_DATA_2007_2014_TEST_LE.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+269        %lgd_ead(loan_data_2015_train);
+
+NOTE: There were 79 observations read from the data set LIB.LOAN_DATA_2015_TRAIN.
+NOTE: The data set WORK.TEMP has 16 observations and 7 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 16 observations read from the data set WORK.TEMP.
+NOTE: The data set WORK.TEMP has 16 observations and 9 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 16 observations read from the data set WORK.TEMP.
+NOTE: The data set LIB.LOAN_DATA_2015_TRAIN_LE has 16 observations and 10 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: There were 16 observations read from the data set LIB.LOAN_DATA_2015_TRAIN_LE.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+270        %lgd_ead(loan_data_2015_test);
+
+NOTE: There were 20 observations read from the data set LIB.LOAN_DATA_2015_TEST.
+NOTE: The data set WORK.TEMP has 2 observations and 7 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 2 observations read from the data set WORK.TEMP.
+NOTE: The data set WORK.TEMP has 2 observations and 9 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 2 observations read from the data set WORK.TEMP.
+NOTE: The data set LIB.LOAN_DATA_2015_TEST_LE has 2 observations and 10 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: There were 2 observations read from the data set LIB.LOAN_DATA_2015_TEST_LE.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

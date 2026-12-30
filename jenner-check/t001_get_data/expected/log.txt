@@ -1,0 +1,695 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /* sample raw loan files standing in for the Lending Club CSVs the script imports */
+4          data _null_; infile datalines truncover; input; file 'loan_data_2007_2014.csv'; put _infile_;
+5          datalines4;
+37         ;;;;
+38         run;
+NOTE: Writing to file 'loan_data_2007_2014.csv' (/tmp/work/r_e0ef6e658562467db557057f555d924c/loan_data_2007_2014.csv)
+
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+39         data _null_; infile datalines truncover; input; file 'loan_data_2015.csv'; put _infile_;
+40         datalines4;
+72         ;;;;
+73         run;
+NOTE: Writing to file 'loan_data_2015.csv' (/tmp/work/r_e0ef6e658562467db557057f555d924c/loan_data_2015.csv)
+
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+74
+75         options compress=yes;
+NOTE: Option COMPRESS changed to YES.
+76         options YEARCUTOFF=1970;
+NOTE: Option YEARCUTOFF changed to 1970.
+77         libname lib ".";
+NOTE: Libref LIB was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_e0ef6e658562467db557057f555d924c
+78
+79         %macro rg (file);
+80         /* 1. import dataset */
+81         proc import datafile="&file..csv"
+82         dbms=csv out=lib.&file. replace; GUESSINGROWS=45000; run;
+83         /* proc contents data=lib.&file.; run;  */
+84
+85         /* 2. emp_length */
+86         /* proc freq data=lib.&file.; table emp_length; run;  */
+87         data lib.&file. (drop=emp_length); set lib.&file.;
+88         emp_length1 = compress(emp_length);
+89         emp_length1 = translate(emp_length1,'','+years');
+90         emp_length1 = translate(emp_length1,'','years');
+91         emp_length1 = translate(emp_length1,'','year');
+92         if emp_length1 in ('<1','') then emp_length1 = '0'; run;
+93         data lib.&file. (drop=emp_length1); set lib.&file.;
+94         emp_length = input(emp_length1,best32.); run;
+95         proc freq data=lib.&file.; table emp_length; run;
+96
+97         /* 3. term */
+98         /* proc freq data=lib.&file.; table term; run;  */
+99         data lib.&file. (drop=term); set lib.&file.;
+100        term1 = compress(term);
+101        term1 = translate(term1,'','months'); run;
+102        data lib.&file. (drop=term1); set lib.&file.;
+103        term = input(term1,best32.); run;
+104        proc freq data=lib.&file.; table term; run;
+105
+106        /* 4. earliest_cr_line */
+107        data lib.&file. (drop=earliest_cr_line); set lib.&file.;
+108        mnths_earliest_cr_line = intck('month',earliest_cr_line,'01DEC2017'd); run;
+109        proc means data=lib.&file.; var mnths_earliest_cr_line; run;
+110        data lib.&file.; set lib.&file.;
+111        if mnths_earliest_cr_line < 0 then mnths_earliest_cr_line = 575; run;
+112        proc means data=lib.&file.; var mnths_earliest_cr_line; run;
+113
+114        /* 5. issue_d */
+115        data lib.&file. (drop=issue_d); set lib.&file.;
+116        mnths_issue_d = intck('month',issue_d,'01DEC2017'd); run;
+117        proc means data=lib.&file.; var mnths_issue_d; run;
+118
+119        /* 6. discrete */
+120        %macro discrete (var);
+121        proc freq data=lib.&file.; table &var.; run;
+122        %mend;
+123        %discrete(addr_state);
+124        %discrete(grade);
+125        %discrete(home_ownership);
+126        %discrete(initial_list_status);
+127        %discrete(loan_status);
+128        %discrete(purpose);
+129        %discrete(sub_grade);
+130        %discrete(verification_status);
+131
+132        /* 7. total_rev_hi_lim */
+133        data lib.&file. (drop=total_rev_hi_lim1); set lib.&file. (rename=(total_rev_hi_lim = total_rev_hi_lim1));
+134        total_rev_hi_lim = input(total_rev_hi_lim1, best32.); run;
+135        data lib.&file.; set lib.&file.;
+136        if total_rev_hi_lim = . then total_rev_hi_lim = funded_amnt; run;
+137        proc sql; select count(total_rev_hi_lim) as cnt
+138        from lib.&file. where total_rev_hi_lim ne .; quit;
+139
+140        /* 8. annual_inc - 4 missing in 2007_2014 & 0 missing in 2015*/
+141        data lib.&file.; set lib.&file.; if annual_inc = . then annual_inc = 73277.38; run;
+142        proc means data=lib.&file.; var annual_inc; run;
+143
+144        /* 9. replace with zero */
+145        %macro replace0 (var);
+146        data lib.&file.; set lib.&file.; if &var. = . then &var. = 0; run;
+147        proc means data=lib.&file.; var &var.; run;
+148        %mend;
+149        %replace0(acc_now_delinq);
+150        %replace0(delinq_2yrs);
+151        %replace0(mnths_earliest_cr_line);
+152        %replace0(emp_length);
+153        %replace0(inq_last_6mths);
+154        %replace0(open_acc);
+155        %replace0(pub_rec);
+156        %replace0(total_acc);
+157
+158        %mend;
+159        %rg(loan_data_2007_2014);
+30 rows created in LIB.LOAN_DATA_2007_2014 from loan_data_2007_2014.csv.
+NOTE: LIB.LOAN_DATA_2007_2014 data set was successfully created.
+NOTE: PROCEDURE IMPORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 30 observations read from the data set LIB.LOAN_DATA_2007_2014.
+NOTE: The data set LIB.LOAN_DATA_2007_2014 has 30 observations and 28 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 30 observations read from the data set LIB.LOAN_DATA_2007_2014.
+NOTE: The data set LIB.LOAN_DATA_2007_2014 has 30 observations and 28 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: There were 30 observations read from the data set LIB.LOAN_DATA_2007_2014.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 30 observations read from the data set LIB.LOAN_DATA_2007_2014.
+NOTE: The data set LIB.LOAN_DATA_2007_2014 has 30 observations and 28 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 30 observations read from the data set LIB.LOAN_DATA_2007_2014.
+NOTE: The data set LIB.LOAN_DATA_2007_2014 has 30 observations and 28 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: There were 30 observations read from the data set LIB.LOAN_DATA_2007_2014.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 30 observations read from the data set LIB.LOAN_DATA_2007_2014.
+NOTE: The data set LIB.LOAN_DATA_2007_2014 has 30 observations and 28 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: There were 30 observations read from the data set LIB.LOAN_DATA_2007_2014.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 30 observations read from the data set LIB.LOAN_DATA_2007_2014.
+NOTE: The data set LIB.LOAN_DATA_2007_2014 has 30 observations and 28 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: There were 30 observations read from the data set LIB.LOAN_DATA_2007_2014.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 30 observations read from the data set LIB.LOAN_DATA_2007_2014.
+NOTE: The data set LIB.LOAN_DATA_2007_2014 has 30 observations and 28 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: There were 30 observations read from the data set LIB.LOAN_DATA_2007_2014.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: There were 30 observations read from the data set LIB.LOAN_DATA_2007_2014.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: There were 30 observations read from the data set LIB.LOAN_DATA_2007_2014.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: There were 30 observations read from the data set LIB.LOAN_DATA_2007_2014.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: There were 30 observations read from the data set LIB.LOAN_DATA_2007_2014.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: There were 30 observations read from the data set LIB.LOAN_DATA_2007_2014.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: There were 30 observations read from the data set LIB.LOAN_DATA_2007_2014.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: There were 30 observations read from the data set LIB.LOAN_DATA_2007_2014.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: There were 30 observations read from the data set LIB.LOAN_DATA_2007_2014.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 30 observations read from the data set LIB.LOAN_DATA_2007_2014.
+NOTE: The data set LIB.LOAN_DATA_2007_2014 has 30 observations and 28 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 30 observations read from the data set LIB.LOAN_DATA_2007_2014.
+NOTE: The data set LIB.LOAN_DATA_2007_2014 has 30 observations and 28 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 30 observations read from the data set LIB.LOAN_DATA_2007_2014.
+NOTE: The data set LIB.LOAN_DATA_2007_2014 has 30 observations and 28 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: There were 30 observations read from the data set LIB.LOAN_DATA_2007_2014.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 30 observations read from the data set LIB.LOAN_DATA_2007_2014.
+NOTE: The data set LIB.LOAN_DATA_2007_2014 has 30 observations and 28 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: There were 30 observations read from the data set LIB.LOAN_DATA_2007_2014.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 30 observations read from the data set LIB.LOAN_DATA_2007_2014.
+NOTE: The data set LIB.LOAN_DATA_2007_2014 has 30 observations and 28 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: There were 30 observations read from the data set LIB.LOAN_DATA_2007_2014.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 30 observations read from the data set LIB.LOAN_DATA_2007_2014.
+NOTE: The data set LIB.LOAN_DATA_2007_2014 has 30 observations and 28 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: There were 30 observations read from the data set LIB.LOAN_DATA_2007_2014.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 30 observations read from the data set LIB.LOAN_DATA_2007_2014.
+NOTE: The data set LIB.LOAN_DATA_2007_2014 has 30 observations and 28 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: There were 30 observations read from the data set LIB.LOAN_DATA_2007_2014.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 30 observations read from the data set LIB.LOAN_DATA_2007_2014.
+NOTE: The data set LIB.LOAN_DATA_2007_2014 has 30 observations and 28 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: There were 30 observations read from the data set LIB.LOAN_DATA_2007_2014.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 30 observations read from the data set LIB.LOAN_DATA_2007_2014.
+NOTE: The data set LIB.LOAN_DATA_2007_2014 has 30 observations and 28 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: There were 30 observations read from the data set LIB.LOAN_DATA_2007_2014.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 30 observations read from the data set LIB.LOAN_DATA_2007_2014.
+NOTE: The data set LIB.LOAN_DATA_2007_2014 has 30 observations and 28 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: There were 30 observations read from the data set LIB.LOAN_DATA_2007_2014.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 30 observations read from the data set LIB.LOAN_DATA_2007_2014.
+NOTE: The data set LIB.LOAN_DATA_2007_2014 has 30 observations and 28 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: There were 30 observations read from the data set LIB.LOAN_DATA_2007_2014.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+160        %rg(loan_data_2015);
+30 rows created in LIB.LOAN_DATA_2015 from loan_data_2015.csv.
+NOTE: LIB.LOAN_DATA_2015 data set was successfully created.
+NOTE: PROCEDURE IMPORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 30 observations read from the data set LIB.LOAN_DATA_2015.
+NOTE: The data set LIB.LOAN_DATA_2015 has 30 observations and 28 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 30 observations read from the data set LIB.LOAN_DATA_2015.
+NOTE: The data set LIB.LOAN_DATA_2015 has 30 observations and 28 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: There were 30 observations read from the data set LIB.LOAN_DATA_2015.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 30 observations read from the data set LIB.LOAN_DATA_2015.
+NOTE: The data set LIB.LOAN_DATA_2015 has 30 observations and 28 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 30 observations read from the data set LIB.LOAN_DATA_2015.
+NOTE: The data set LIB.LOAN_DATA_2015 has 30 observations and 28 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: There were 30 observations read from the data set LIB.LOAN_DATA_2015.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 30 observations read from the data set LIB.LOAN_DATA_2015.
+NOTE: The data set LIB.LOAN_DATA_2015 has 30 observations and 28 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: There were 30 observations read from the data set LIB.LOAN_DATA_2015.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 30 observations read from the data set LIB.LOAN_DATA_2015.
+NOTE: The data set LIB.LOAN_DATA_2015 has 30 observations and 28 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: There were 30 observations read from the data set LIB.LOAN_DATA_2015.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 30 observations read from the data set LIB.LOAN_DATA_2015.
+NOTE: The data set LIB.LOAN_DATA_2015 has 30 observations and 28 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: There were 30 observations read from the data set LIB.LOAN_DATA_2015.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: There were 30 observations read from the data set LIB.LOAN_DATA_2015.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: There were 30 observations read from the data set LIB.LOAN_DATA_2015.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: There were 30 observations read from the data set LIB.LOAN_DATA_2015.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: There were 30 observations read from the data set LIB.LOAN_DATA_2015.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: There were 30 observations read from the data set LIB.LOAN_DATA_2015.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: There were 30 observations read from the data set LIB.LOAN_DATA_2015.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: There were 30 observations read from the data set LIB.LOAN_DATA_2015.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: There were 30 observations read from the data set LIB.LOAN_DATA_2015.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 30 observations read from the data set LIB.LOAN_DATA_2015.
+NOTE: The data set LIB.LOAN_DATA_2015 has 30 observations and 28 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 30 observations read from the data set LIB.LOAN_DATA_2015.
+NOTE: The data set LIB.LOAN_DATA_2015 has 30 observations and 28 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 30 observations read from the data set LIB.LOAN_DATA_2015.
+NOTE: The data set LIB.LOAN_DATA_2015 has 30 observations and 28 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: There were 30 observations read from the data set LIB.LOAN_DATA_2015.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 30 observations read from the data set LIB.LOAN_DATA_2015.
+NOTE: The data set LIB.LOAN_DATA_2015 has 30 observations and 28 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: There were 30 observations read from the data set LIB.LOAN_DATA_2015.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 30 observations read from the data set LIB.LOAN_DATA_2015.
+NOTE: The data set LIB.LOAN_DATA_2015 has 30 observations and 28 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: There were 30 observations read from the data set LIB.LOAN_DATA_2015.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 30 observations read from the data set LIB.LOAN_DATA_2015.
+NOTE: The data set LIB.LOAN_DATA_2015 has 30 observations and 28 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: There were 30 observations read from the data set LIB.LOAN_DATA_2015.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 30 observations read from the data set LIB.LOAN_DATA_2015.
+NOTE: The data set LIB.LOAN_DATA_2015 has 30 observations and 28 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: There were 30 observations read from the data set LIB.LOAN_DATA_2015.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 30 observations read from the data set LIB.LOAN_DATA_2015.
+NOTE: The data set LIB.LOAN_DATA_2015 has 30 observations and 28 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: There were 30 observations read from the data set LIB.LOAN_DATA_2015.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 30 observations read from the data set LIB.LOAN_DATA_2015.
+NOTE: The data set LIB.LOAN_DATA_2015 has 30 observations and 28 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: There were 30 observations read from the data set LIB.LOAN_DATA_2015.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 30 observations read from the data set LIB.LOAN_DATA_2015.
+NOTE: The data set LIB.LOAN_DATA_2015 has 30 observations and 28 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: There were 30 observations read from the data set LIB.LOAN_DATA_2015.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 30 observations read from the data set LIB.LOAN_DATA_2015.
+NOTE: The data set LIB.LOAN_DATA_2015 has 30 observations and 28 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: There were 30 observations read from the data set LIB.LOAN_DATA_2015.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+161

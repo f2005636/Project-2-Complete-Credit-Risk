@@ -1,0 +1,242 @@
+                                                   The Jenner System            07:15 Wednesday, December 30, 2026     1
+
+                                                 The CONTENTS Procedure
+
+                    Data Set Name        LIB.LOAN_DATA_2007_2014_TRAIN    Observations          100
+                    Member Type          DATA                             Variables             19
+                    Engine               PARQUET                          Indexes               0
+                    Created              12/30/2026 07:15:33              Observation Length    360
+                    Last Modified        12/30/2026 07:15:33              Deleted Observations  0
+                    Protection                                            Compressed            NO
+                    Data Set Type                                         Sorted                NO
+                    Label
+                    Encoding             utf-8  Unicode (UTF-8)
+
+
+                                           Engine/Host Dependent Information
+
+                               Data Set Page Size  32768
+                               Max Obs per Page    90
+                               Filename            ././loan_data_2007_2014_train.parquet
+                               Release Created     1.5.150
+                               Host Created        LINUX
+                               Inode Number        2067627
+                               Access Permission   rw-r--r--
+                               File Size (bytes)   14496
+
+
+                                      Alphabetic List of Variables and Attributes
+
+                                      #    Variable                    Type    Len
+
+                                      8    addr_state                  Char     20
+                                     10    emp_length                  Char     20
+                                     19    f_acc_now_delinq            Char     20
+                                     13    f_annual_inc                Char     20
+                                     15    f_dti                       Char     20
+                                     18    f_inq_last_6mths            Char     20
+                                     12    f_int_rate                  Char     20
+                                     17    f_mnths_earliest_cr_line    Char     20
+                                     11    f_mnths_issue_d             Char     20
+                                     14    f_mths_since_last_delinq    Char     20
+                                     16    f_mths_since_last_record    Char     20
+                                      2    good_bad                    Num       8
+                                      3    grade                       Char     20
+                                      4    home_ownership              Char     20
+                                      1    id                          Num       8
+                                      6    initial_list_status         Char     20
+                                      7    purpose                     Char     20
+                                      9    term                        Char     20
+                                      5    verification_status         Char     20
+
+
+                                                   The Jenner System            07:15 Wednesday, December 30, 2026     2
+
+                                                 The LOGISTIC Procedure
+
+                                                   Model Information                    
+
+                                Data Set                   LIB.LOAN_DATA_2007_2014_TRAIN
+                                Response Variable          good_bad                     
+                                Number of Response Levels  2                            
+                                Model                      binary logit                 
+                                Optimization Technique     Fisher's scoring             
+
+
+                                           Number of Observations Read    100
+                                           Number of Observations Used    100
+
+
+                                                    Response Profile      
+
+                                              Ordered                Total
+                                                Value  good_bad  Frequency
+
+                                                    1         1         68
+                                                    2         0         32
+
+                                           Probability modeled is good_bad=1.
+
+
+                                                Class Level Information                 
+
+                                                                                Design
+                               Class                     Value                 Variables
+                               ------------------------  --------------------  ---------
+                               grade                     A                             1
+                                                         G                             0
+                                                         
+                               home_ownership            MORTGAGE                      1
+                                                         RENT                          0
+                                                         
+                               verification_status       Not Verified                  1
+                                                         Verified                      0
+                                                         
+                               initial_list_status       f                             0
+                                                         w                             1
+                                                         
+                               purpose                   ED_SB_WD_RE_MO_HO             0
+                                                         debt_consolidation            1
+                                                         
+                               addr_state                ND_NE_IA_NV_FL_HI_AL          0
+                                                         NM_VA                         1
+                                                         
+                               term                      36                            1
+                                                         60                            0
+                                                         
+                               emp_length                0                             0
+                                                         10                            1
+                                                         
+                               f_mnths_issue_d           0-37                          1
+                                                         65-85                         0
+                                                         
+                               f_int_rate                0-9.548                       1
+                                                         20.281+                       0
+                                                         
+                               f_annual_inc              0-20K                         0
+                                                         60-70K                        1
+                                                         
+                               f_mths_since_last_delinq  0-3                           0
+                                                         MISSING                       1
+                                                         
+                               f_dti                     22.4-35                       0
+                                                         3.5-7.7                       1
+                                                         
+                               f_mths_since_last_record  0-2                           0
+                                                         MISSING                       1
+                                                         
+                               f_mnths_earliest_cr_line  0-140                         0
+                                                         271-352                       1
+                                                         
+                               f_inq_last_6mths          0                             1
+                                                         7+                            0
+                                                         
+                               f_acc_now_delinq          0                             0
+                                                         1                             1
+
+
+                                               Model Convergence Status           
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+
+                                                  Model Fit Statistics      
+
+                                                                   Intercept
+                                                       Intercept         and
+                                            Criterion       Only  Covariates
+                                            ---------  ---------  ----------
+                                            AIC          127.374     137.548
+                                            SC           129.979     184.441
+                                            -2 Log L     125.374     101.548
+
+
+                                        Testing Global Null Hypothesis: BETA=0     
+
+                                    Test              Chi-Square     DF  Pr > ChiSq
+                                    ----------------  ----------  -----  ----------
+                                    Likelihood Ratio     23.8259     17      0.1242
+                                    Score                21.6481     17      0.1986
+                                    Wald                 17.5214     17      0.4196
+
+
+                                              Type 3 Analysis of Effects             
+
+                                                                     Wald            
+                                  Effect                   DF  Chi-Square  Pr > ChiSq
+                                  --------------------  -----  ----------  ----------
+                                  grade                     1      2.2525      0.1334
+                                  home_ownership            1      0.0398      0.8418
+                                  verification_status       1      0.2140      0.6436
+                                  initial_list_status       1      2.0018      0.1571
+                                  purpose                   1      0.0005      0.9816
+                                  addr_state                1      0.2413      0.6233
+                                  term                      1      1.7077      0.1913
+                                  emp_length                1      1.1258      0.2887
+                                  f_mnths_issue_d           1      0.2285      0.6326
+                                  f_int_rate                1      0.9085      0.3405
+                                  f_annual_inc              1      2.3184      0.1279
+                                  f_mths_since_last_de      1      0.4611      0.4971
+                                  f_dti                     1      0.1432      0.7051
+                                  f_mths_since_last_re      1      1.6776      0.1952
+                                  f_mnths_earliest_cr_      1      1.7720      0.1831
+                                  f_inq_last_6mths          1      0.1893      0.6635
+                                  f_acc_now_delinq          1      4.6070      0.0318
+
+
+                                       Analysis of Maximum Likelihood Estimates                          
+
+                                                                         Standard        Wald            
+              Parameter                                    DF  Estimate     Error  Chi-Square  Pr > ChiSq
+              --------------------  ------------------  -----  --------  --------  ----------  ----------
+              Intercept                                     1   -1.3662    1.2082      1.2786      0.2582
+              grade                 A                       1    0.8263    0.5506      2.2525      0.1334
+              home_ownership        MORTGAGE                1    0.1091    0.5464      0.0398      0.8418
+              verification_status   Not Verified            1    0.2578    0.5573      0.2140      0.6436
+              initial_list_status   w                       1    0.7800    0.5513      2.0018      0.1571
+              purpose               debt_consolidation      1   -0.0123    0.5337      0.0005      0.9816
+              addr_state            NM_VA                   1   -0.2509    0.5108      0.2413      0.6233
+              term                  36                      1    0.6597    0.5049      1.7077      0.1913
+              emp_length            10                      1    0.5651    0.5326      1.1258      0.2887
+              f_mnths_issue_d       0-37                    1    0.2644    0.5531      0.2285      0.6326
+              f_int_rate            0-9.548                 1    0.5297    0.5557      0.9085      0.3405
+              f_annual_inc          60-70K                  1    0.7992    0.5249      2.3184      0.1279
+              f_mths_since_last_de  MISSING                 1    0.3688    0.5431      0.4611      0.4971
+              f_dti                 3.5-7.7                 1    0.2104    0.5562      0.1432      0.7051
+              f_mths_since_last_re  MISSING                 1    0.6935    0.5354      1.6776      0.1952
+              f_mnths_earliest_cr_  271-352                 1    0.7251    0.5447      1.7720      0.1831
+              f_inq_last_6mths      0                       1   -0.2477    0.5693      0.1893      0.6635
+              f_acc_now_delinq      1                       1   -1.2546    0.5845      4.6070      0.0318
+
+
+                                                 Odds Ratio Estimates                                   
+
+                                                                                Point      95% Wald
+               Effect                                                        Estimate  Confidence Limits
+               ------------------------------------------------------------  --------  --------  -------
+               grade                A vs G                                      2.285     0.777    6.722
+               home_ownership       MORTGAGE vs RENT                            1.115     0.382    3.254
+               verification_status  Not Verified vs Verified                    1.294     0.434    3.858
+               initial_list_status  w vs f                                      2.182     0.740    6.427
+               purpose              debt_consolidation vs ED_SB_WD_RE_MO_HO     0.988     0.347    2.811
+               addr_state           NM_VA vs ND_NE_IA_NV_FL_HI_AL               0.778     0.286    2.118
+               term                 36 vs 60                                    1.934     0.719    5.203
+               emp_length           10 vs 0                                     1.760     0.620    4.997
+               f_mnths_issue_d      0-37 vs 65-85                               1.303     0.441    3.851
+               f_int_rate           0-9.548 vs 20.281+                          1.698     0.572    5.047
+               f_annual_inc         60-70K vs 0-20K                             2.224     0.795    6.221
+               f_mths_since_last_de MISSING vs 0-3                              1.446     0.499    4.192
+               f_dti                3.5-7.7 vs 22.4-35                          1.234     0.415    3.671
+               f_mths_since_last_re MISSING vs 0-2                              2.001     0.701    5.714
+               f_mnths_earliest_cr_ 271-352 vs 0-140                            2.065     0.710    6.006
+               f_inq_last_6mths     0 vs 7+                                     0.781     0.256    2.382
+               f_acc_now_delinq     1 vs 0                                      0.285     0.091    0.897
+
+
+                             Association of Predicted Probabilities and Observed Responses
+
+                             Percent Concordant   79.3  Somers' D  0.586
+                             Percent Discordant   20.7  Gamma      0.586
+                             Percent Tied          0.0  Tau-a      0.258
+                             Pairs                2176  c          0.793
+

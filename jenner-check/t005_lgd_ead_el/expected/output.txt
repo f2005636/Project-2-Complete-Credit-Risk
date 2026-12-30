@@ -1,0 +1,111 @@
+                                                   The Jenner System            07:15 Wednesday, December 30, 2026     1
+
+                                                 The CONTENTS Procedure
+
+                     Data Set Name        LIB.LOAN_DATA_2007_2014_TRAIN    Observations          79
+                     Member Type          DATA                             Variables             7
+                     Engine               PARQUET                          Indexes               0
+                     Created              12/30/2026 07:15:41              Observation Length    88
+                     Last Modified        12/30/2026 07:15:41              Deleted Observations  0
+                     Protection                                            Compressed            NO
+                     Data Set Type                                         Sorted                NO
+                     Label
+                     Encoding             utf-8  Unicode (UTF-8)
+
+
+                                           Engine/Host Dependent Information
+
+                               Data Set Page Size  8192
+                               Max Obs per Page    92
+                               Filename            ././loan_data_2007_2014_train.parquet
+                               Release Created     1.5.150
+                               Host Created        LINUX
+                               Inode Number        2067627
+                               Access Permission   rw-r--r--
+                               File Size (bytes)   6441
+
+
+                                      Alphabetic List of Variables and Attributes
+
+                                       #    Variable                  Type    Len
+
+                                       3    funded_amnt               Num       8
+                                       1    id                        Num       8
+                                       2    loan_status               Char     40
+                                       4    mths_since_last_delinq    Num       8
+                                       5    mths_since_last_record    Num       8
+                                       6    recoveries                Num       8
+                                       7    total_rec_prncp           Num       8
+
+
+                                                   The Jenner System            07:15 Wednesday, December 30, 2026     2
+
+                                                  The MEANS Procedure
+
+                                                                      Lower                       Upper
+  Variable        N       Minimum      5th Pctl     10th Pctl      Quartile        Median      Quartile     90th Pctl
+  -------------------------------------------------------------------------------------------------------------------
+  recovery_rate  15     0.0089160     0.0089160     0.0103425     0.0228250     0.0989225     0.1522970     0.1926092
+  ccf            15     0.0949375     0.0949375     0.1157337     0.2236950     0.6937858     0.8050587     0.8670688
+  -------------------------------------------------------------------------------------------------------------------
+
+                                       Variable          95th Pctl       Maximum
+                                       -----------------------------------------
+                                       recovery_rate     0.2188007     0.2188007
+                                       ccf               0.9080580     0.9080580
+                                       -----------------------------------------
+
+
+                                                   The Jenner System            07:15 Wednesday, December 30, 2026     3
+
+                                                  The MEANS Procedure
+
+                                                                      Lower                       Upper
+   Variable       N       Minimum      5th Pctl     10th Pctl      Quartile        Median      Quartile     90th Pctl
+   ------------------------------------------------------------------------------------------------------------------
+   recovery_rate  3     0.0078630     0.0078630     0.0078630     0.0078630     0.1491888     0.2257904     0.2257904
+   ccf            3     0.1627820     0.1627820     0.1627820     0.1627820     0.1915575     0.4878090     0.4878090
+   ------------------------------------------------------------------------------------------------------------------
+
+                                       Variable          95th Pctl       Maximum
+                                       -----------------------------------------
+                                       recovery_rate     0.2257904     0.2257904
+                                       ccf               0.4878090     0.4878090
+                                       -----------------------------------------
+
+
+                                                   The Jenner System            07:15 Wednesday, December 30, 2026     4
+
+                                                  The MEANS Procedure
+
+                                                                      Lower                       Upper
+  Variable        N       Minimum      5th Pctl     10th Pctl      Quartile        Median      Quartile     90th Pctl
+  -------------------------------------------------------------------------------------------------------------------
+  recovery_rate  16     0.0722075     0.0722075     0.0730680     0.1373700     0.1643767     0.2401138     0.2862288
+  ccf            16     0.1112925     0.1112925     0.1157337     0.3167821     0.4861417     0.7629746     0.9209850
+  -------------------------------------------------------------------------------------------------------------------
+
+                                       Variable          95th Pctl       Maximum
+                                       -----------------------------------------
+                                       recovery_rate     0.3826563     0.3826563
+                                       ccf               0.9942225     0.9942225
+                                       -----------------------------------------
+
+
+                                                   The Jenner System            07:15 Wednesday, December 30, 2026     5
+
+                                                  The MEANS Procedure
+
+                                                                      Lower                       Upper
+   Variable       N       Minimum      5th Pctl     10th Pctl      Quartile        Median      Quartile     90th Pctl
+   ------------------------------------------------------------------------------------------------------------------
+   recovery_rate  2     0.0221233     0.0221233     0.0221233     0.0221233     0.1147463     0.2073692     0.2073692
+   ccf            2     0.1548500     0.1548500     0.1548500     0.1548500     0.5609800     0.9671100     0.9671100
+   ------------------------------------------------------------------------------------------------------------------
+
+                                       Variable          95th Pctl       Maximum
+                                       -----------------------------------------
+                                       recovery_rate     0.2073692     0.2073692
+                                       ccf               0.9671100     0.9671100
+                                       -----------------------------------------
+

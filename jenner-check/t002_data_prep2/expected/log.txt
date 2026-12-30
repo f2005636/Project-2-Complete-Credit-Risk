@@ -1,0 +1,724 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /* sample of the split loan tables that 2_data_prep1.sas leaves in the lib folder */
+4          libname lib ".";
+NOTE: Libref LIB was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_01563a97253a4d038001661112dc8ba0
+5
+6          data lib.loan_data_2007_2014_train;
+7            infile datalines dsd truncover;
+8            length addr_state $20 id 8 loan_status $40 grade $20 home_ownership $20 initial_list_status $20 purpose $20 sub_grade $20 verification_status $20 funded_amnt 8 annual_inc 8 acc_now_delinq 8 delinq_2yrs 8 inq_last_6mths 8 open_acc 8 pub_rec 8 total_acc 8 int_rate 8 dti 8 mths_since_last_delinq 8 mths_since_last_record 8 recoveries 8 total_rec_prncp 8 mnths_earliest_cr_line 8 mnths_issue_d 8 total_rev_hi_lim 8 good_bad 8 term $20 emp_length $20;
+9            input addr_state id loan_status grade home_ownership initial_list_status purpose sub_grade verification_status funded_amnt annual_inc acc_now_delinq delinq_2yrs inq_last_6mths open_acc pub_rec total_acc int_rate dti mths_since_last_delinq mths_since_last_record recoveries total_rec_prncp mnths_earliest_cr_line mnths_issue_d total_rev_hi_lim good_bad term emp_length;
+10         datalines4;
+90         ;;;;
+91         run;
+
+NOTE: The data set LIB.LOAN_DATA_2007_2014_TRAIN has 79 observations and 29 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+92
+93         data lib.loan_data_2007_2014_test;
+94           infile datalines dsd truncover;
+95           length addr_state $20 id 8 loan_status $40 grade $20 home_ownership $20 initial_list_status $20 purpose $20 sub_grade $20 verification_status $20 funded_amnt 8 annual_inc 8 acc_now_delinq 8 delinq_2yrs 8 inq_last_6mths 8 open_acc 8 pub_rec 8 total_acc 8 int_rate 8 dti 8 mths_since_last_delinq 8 mths_since_last_record 8 recoveries 8 total_rec_prncp 8 mnths_earliest_cr_line 8 mnths_issue_d 8 total_rev_hi_lim 8 good_bad 8 term $20 emp_length $20;
+96           input addr_state id loan_status grade home_ownership initial_list_status purpose sub_grade verification_status funded_amnt annual_inc acc_now_delinq delinq_2yrs inq_last_6mths open_acc pub_rec total_acc int_rate dti mths_since_last_delinq mths_since_last_record recoveries total_rec_prncp mnths_earliest_cr_line mnths_issue_d total_rev_hi_lim good_bad term emp_length;
+97         datalines4;
+118        ;;;;
+119        run;
+
+NOTE: The data set LIB.LOAN_DATA_2007_2014_TEST has 20 observations and 29 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+120
+121        data lib.loan_data_2015_train;
+122          infile datalines dsd truncover;
+123          length addr_state $20 id 8 loan_status $40 grade $20 home_ownership $20 initial_list_status $20 purpose $20 sub_grade $20 verification_status $20 funded_amnt 8 annual_inc 8 acc_now_delinq 8 delinq_2yrs 8 inq_last_6mths 8 open_acc 8 pub_rec 8 total_acc 8 int_rate 8 dti 8 mths_since_last_delinq 8 mths_since_last_record 8 recoveries 8 total_rec_prncp 8 mnths_earliest_cr_line 8 mnths_issue_d 8 total_rev_hi_lim 8 good_bad 8 term $20 emp_length $20;
+124          input addr_state id loan_status grade home_ownership initial_list_status purpose sub_grade verification_status funded_amnt annual_inc acc_now_delinq delinq_2yrs inq_last_6mths open_acc pub_rec total_acc int_rate dti mths_since_last_delinq mths_since_last_record recoveries total_rec_prncp mnths_earliest_cr_line mnths_issue_d total_rev_hi_lim good_bad term emp_length;
+125        datalines4;
+205        ;;;;
+206        run;
+
+NOTE: The data set LIB.LOAN_DATA_2015_TRAIN has 79 observations and 29 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+207
+208        data lib.loan_data_2015_test;
+209          infile datalines dsd truncover;
+210          length addr_state $20 id 8 loan_status $40 grade $20 home_ownership $20 initial_list_status $20 purpose $20 sub_grade $20 verification_status $20 funded_amnt 8 annual_inc 8 acc_now_delinq 8 delinq_2yrs 8 inq_last_6mths 8 open_acc 8 pub_rec 8 total_acc 8 int_rate 8 dti 8 mths_since_last_delinq 8 mths_since_last_record 8 recoveries 8 total_rec_prncp 8 mnths_earliest_cr_line 8 mnths_issue_d 8 total_rev_hi_lim 8 good_bad 8 term $20 emp_length $20;
+211          input addr_state id loan_status grade home_ownership initial_list_status purpose sub_grade verification_status funded_amnt annual_inc acc_now_delinq delinq_2yrs inq_last_6mths open_acc pub_rec total_acc int_rate dti mths_since_last_delinq mths_since_last_record recoveries total_rec_prncp mnths_earliest_cr_line mnths_issue_d total_rev_hi_lim good_bad term emp_length;
+212        datalines4;
+233        ;;;;
+234        run;
+
+NOTE: The data set LIB.LOAN_DATA_2015_TEST has 20 observations and 29 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+235
+236
+237        options compress=yes;
+NOTE: Option COMPRESS changed to YES.
+238        options YEARCUTOFF=1970;
+NOTE: Option YEARCUTOFF changed to 1970.
+239        libname lib ".";
+NOTE: Libref LIB was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_01563a97253a4d038001661112dc8ba0
+240        proc contents data=lib.loan_data_2007_2014_train; run;
+NOTE: PROCEDURE CONTENTS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+241
+242        /* 1. rank ordering */
+243        %let file = loan_data_2007_2014_train;
+244        %macro rank0(var);
+245        proc rank data=lib.&file. groups=50 out=temp;
+246        var &var.; ranks f_&var.; run;
+247        proc sql; create table &var. as select f_&var.,
+248        avg(&var.) as avg_var, min(&var.) as min_var, max(&var.) as max_var,
+249        count(good_bad) as cnt, sum(good_bad) as cnt_good, avg(good_bad) as avg_good
+250        from temp group by f_&var.; quit;
+251        data &var.; set &var.; cnt_bad = cnt - cnt_good; run;
+252        proc sql; create table &var. as select f_&var., avg_var, min_var, max_var, cnt,
+253        cnt_good / sum(cnt_good) as good, cnt_bad / sum(cnt_bad) as bad
+254        from &var.; quit;
+255        data &var.; set &var.; WOE = log(good/bad); IV = (good-bad)*WOE; run;
+256        proc sql; create table &var. as select f_&var., avg_var, min_var, max_var, cnt,
+257        WOE, sum(IV) as IV from &var.; quit;
+258        proc sort data=&var.; by avg_var; run;
+259        %mend;
+260
+261        %rank0(mnths_issue_d);
+
+NOTE: There were 79 observations read from the data set LIB.LOAN_DATA_2007_2014_TRAIN.
+NOTE: The data set WORK.TEMP has 79 observations and 30 variables.
+NOTE: PROCEDURE RANK used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: Table WORK.MNTHS_ISSUE_D created, with 34 rows and 7 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+
+NOTE: There were 34 observations read from the data set WORK.MNTHS_ISSUE_D.
+NOTE: The data set WORK.MNTHS_ISSUE_D has 34 observations and 8 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A consequence of this is a possible data integrity problem.
+NOTE: The query requires remerging summary statistics back with the original data.
+NOTE: Table WORK.MNTHS_ISSUE_D created, with 34 rows and 7 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: Division by zero detected.
+f_mnths_issue_d=0 avg_var=36 min_var=36 max_var=36 cnt=1 good=0.0192307692 bad=0 WOE=. IV=. _ERROR_=1 _N_=1
+NOTE: Division by zero detected.
+f_mnths_issue_d=1 avg_var=37 min_var=37 max_var=37 cnt=3 good=0.0576923077 bad=0 WOE=. IV=. _ERROR_=1 _N_=2
+NOTE: Division by zero detected.
+f_mnths_issue_d=3 avg_var=38 min_var=38 max_var=38 cnt=1 good=0.0192307692 bad=0 WOE=. IV=. _ERROR_=1 _N_=3
+NOTE: Division by zero detected.
+f_mnths_issue_d=4 avg_var=39 min_var=39 max_var=39 cnt=4 good=0.0769230769 bad=0 WOE=. IV=. _ERROR_=1 _N_=4
+NOTE: Division by zero detected.
+f_mnths_issue_d=6 avg_var=40.5 min_var=40 max_var=41 cnt=2 good=0.0384615385 bad=0 WOE=. IV=. _ERROR_=1 _N_=5
+NOTE: Division by zero detected.
+f_mnths_issue_d=8 avg_var=43 min_var=43 max_var=43 cnt=1 good=0.0192307692 bad=0 WOE=. IV=. _ERROR_=1 _N_=7
+NOTE: Division by zero detected.
+f_mnths_issue_d=9 avg_var=44 min_var=44 max_var=44 cnt=2 good=0.0384615385 bad=0 WOE=. IV=. _ERROR_=1 _N_=8
+NOTE: Invalid argument to function LOG(0).
+f_mnths_issue_d=11 avg_var=46 min_var=46 max_var=46 cnt=1 good=0 bad=0.037037037 WOE=. IV=. _ERROR_=1 _N_=10
+NOTE: Division by zero detected.
+f_mnths_issue_d=12 avg_var=47 min_var=47 max_var=47 cnt=1 good=0.0192307692 bad=0 WOE=. IV=. _ERROR_=1 _N_=11
+NOTE: Division by zero detected.
+f_mnths_issue_d=20 avg_var=51 min_var=51 max_var=51 cnt=1 good=0.0192307692 bad=0 WOE=. IV=. _ERROR_=1 _N_=15
+NOTE: Invalid argument to function LOG(0).
+f_mnths_issue_d=28 avg_var=55 min_var=55 max_var=55 cnt=1 good=0 bad=0.037037037 WOE=. IV=. _ERROR_=1 _N_=19
+NOTE: Invalid argument to function LOG(0).
+f_mnths_issue_d=32 avg_var=59 min_var=59 max_var=59 cnt=1 good=0 bad=0.037037037 WOE=. IV=. _ERROR_=1 _N_=22
+NOTE: Division by zero detected.
+f_mnths_issue_d=33 avg_var=60 min_var=60 max_var=60 cnt=3 good=0.0576923077 bad=0 WOE=. IV=. _ERROR_=1 _N_=23
+NOTE: Division by zero detected.
+f_mnths_issue_d=38 avg_var=63 min_var=63 max_var=63 cnt=2 good=0.0384615385 bad=0 WOE=. IV=. _ERROR_=1 _N_=26
+NOTE: Division by zero detected.
+f_mnths_issue_d=39 avg_var=64 min_var=64 max_var=64 cnt=1 good=0.0192307692 bad=0 WOE=. IV=. _ERROR_=1 _N_=27
+NOTE: Invalid argument to function LOG(0).
+f_mnths_issue_d=40 avg_var=65 min_var=65 max_var=65 cnt=2 good=0 bad=0.0740740741 WOE=. IV=. _ERROR_=1 _N_=28
+NOTE: Invalid argument to function LOG(0).
+f_mnths_issue_d=41 avg_var=66 min_var=66 max_var=66 cnt=1 good=0 bad=0.037037037 WOE=. IV=. _ERROR_=1 _N_=29
+NOTE: Division by zero detected.
+f_mnths_issue_d=43 avg_var=68 min_var=68 max_var=68 cnt=2 good=0.0384615385 bad=0 WOE=. IV=. _ERROR_=1 _N_=31
+NOTE: Invalid argument to function LOG(0).
+f_mnths_issue_d=46 avg_var=70 min_var=70 max_var=70 cnt=3 good=0 bad=0.1111111111 WOE=. IV=. _ERROR_=1 _N_=33
+NOTE: Division by zero detected.
+WARNING: Limit set by ERRORS= option reached.  Further errors of this type will not be printed.
+f_mnths_issue_d=48 avg_var=71 min_var=71 max_var=71 cnt=3 good=0.0576923077 bad=0 WOE=. IV=. _ERROR_=1 _N_=34
+NOTE: Missing values were generated as a result of performing an operation on missing values.
+      Each place is given by: (Number of times) at (Line):(Column).
+NOTE: Mathematical operations could not be performed at the following
+      places. The results of the operations have been set to missing
+      values.
+      Each place is given by: (Number of times) at (Line):(Column).
+
+NOTE: There were 34 observations read from the data set WORK.MNTHS_ISSUE_D.
+NOTE: The data set WORK.MNTHS_ISSUE_D has 34 observations and 9 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A consequence of this is a possible data integrity problem.
+NOTE: The query requires remerging summary statistics back with the original data.
+NOTE: Table WORK.MNTHS_ISSUE_D created, with 34 rows and 7 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: There were 34 observations read from the data set WORK.MNTHS_ISSUE_D.
+NOTE: The data set WORK.MNTHS_ISSUE_D has 34 observations and 7 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+262        %rank0(int_rate);
+
+NOTE: There were 79 observations read from the data set LIB.LOAN_DATA_2007_2014_TRAIN.
+NOTE: The data set WORK.TEMP has 79 observations and 30 variables.
+NOTE: PROCEDURE RANK used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: Table WORK.INT_RATE created, with 50 rows and 7 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 50 observations read from the data set WORK.INT_RATE.
+NOTE: The data set WORK.INT_RATE has 50 observations and 8 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A consequence of this is a possible data integrity problem.
+NOTE: The query requires remerging summary statistics back with the original data.
+NOTE: Table WORK.INT_RATE created, with 50 rows and 7 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: Division by zero detected.
+f_int_rate=0 avg_var=6.02 min_var=6.02 max_var=6.02 cnt=1 good=0.0192307692 bad=0 WOE=. IV=. _ERROR_=1 _N_=1
+NOTE: Division by zero detected.
+f_int_rate=2 avg_var=6.27 min_var=6.27 max_var=6.27 cnt=1 good=0.0192307692 bad=0 WOE=. IV=. _ERROR_=1 _N_=3
+NOTE: Division by zero detected.
+f_int_rate=3 avg_var=6.315 min_var=6.28 max_var=6.35 cnt=2 good=0.0384615385 bad=0 WOE=. IV=. _ERROR_=1 _N_=4
+NOTE: Invalid argument to function LOG(0).
+f_int_rate=4 avg_var=6.89 min_var=6.89 max_var=6.89 cnt=1 good=0 bad=0.037037037 WOE=. IV=. _ERROR_=1 _N_=5
+NOTE: Division by zero detected.
+f_int_rate=5 avg_var=7.19 min_var=7.11 max_var=7.27 cnt=2 good=0.0384615385 bad=0 WOE=. IV=. _ERROR_=1 _N_=6
+NOTE: Division by zero detected.
+f_int_rate=6 avg_var=8.02 min_var=7.92 max_var=8.12 cnt=2 good=0.0384615385 bad=0 WOE=. IV=. _ERROR_=1 _N_=7
+NOTE: Invalid argument to function LOG(0).
+f_int_rate=7 avg_var=8.43 min_var=8.43 max_var=8.43 cnt=1 good=0 bad=0.037037037 WOE=. IV=. _ERROR_=1 _N_=8
+NOTE: Invalid argument to function LOG(0).
+f_int_rate=8 avg_var=8.53 min_var=8.49 max_var=8.57 cnt=2 good=0 bad=0.0740740741 WOE=. IV=. _ERROR_=1 _N_=9
+NOTE: Invalid argument to function LOG(0).
+f_int_rate=9 avg_var=8.61 min_var=8.61 max_var=8.61 cnt=1 good=0 bad=0.037037037 WOE=. IV=. _ERROR_=1 _N_=10
+NOTE: Division by zero detected.
+f_int_rate=10 avg_var=8.625 min_var=8.62 max_var=8.63 cnt=2 good=0.0384615385 bad=0 WOE=. IV=. _ERROR_=1 _N_=11
+NOTE: Division by zero detected.
+f_int_rate=11 avg_var=8.815 min_var=8.64 max_var=8.99 cnt=2 good=0.0384615385 bad=0 WOE=. IV=. _ERROR_=1 _N_=12
+NOTE: Invalid argument to function LOG(0).
+f_int_rate=12 avg_var=9.55 min_var=9.55 max_var=9.55 cnt=1 good=0 bad=0.037037037 WOE=. IV=. _ERROR_=1 _N_=13
+NOTE: Division by zero detected.
+f_int_rate=14 avg_var=10.29 min_var=10.29 max_var=10.29 cnt=1 good=0.0192307692 bad=0 WOE=. IV=. _ERROR_=1 _N_=15
+NOTE: Division by zero detected.
+f_int_rate=15 avg_var=10.585 min_var=10.53 max_var=10.64 cnt=2 good=0.0384615385 bad=0 WOE=. IV=. _ERROR_=1 _N_=16
+NOTE: Division by zero detected.
+f_int_rate=16 avg_var=10.885 min_var=10.73 max_var=11.04 cnt=2 good=0.0384615385 bad=0 WOE=. IV=. _ERROR_=1 _N_=17
+NOTE: Division by zero detected.
+f_int_rate=17 avg_var=11.19 min_var=11.19 max_var=11.19 cnt=1 good=0.0192307692 bad=0 WOE=. IV=. _ERROR_=1 _N_=18
+NOTE: Division by zero detected.
+f_int_rate=18 avg_var=11.3 min_var=11.25 max_var=11.35 cnt=2 good=0.0384615385 bad=0 WOE=. IV=. _ERROR_=1 _N_=19
+NOTE: Invalid argument to function LOG(0).
+f_int_rate=19 avg_var=11.83 min_var=11.83 max_var=11.83 cnt=1 good=0 bad=0.037037037 WOE=. IV=. _ERROR_=1 _N_=20
+NOTE: Division by zero detected.
+f_int_rate=20 avg_var=12.22 min_var=12.09 max_var=12.35 cnt=2 good=0.0384615385 bad=0 WOE=. IV=. _ERROR_=1 _N_=21
+NOTE: Division by zero detected.
+WARNING: Limit set by ERRORS= option reached.  Further errors of this type will not be printed.
+f_int_rate=22 avg_var=13.21 min_var=13.21 max_var=13.21 cnt=1 good=0.0192307692 bad=0 WOE=. IV=. _ERROR_=1 _N_=23
+NOTE: Missing values were generated as a result of performing an operation on missing values.
+      Each place is given by: (Number of times) at (Line):(Column).
+NOTE: Mathematical operations could not be performed at the following
+      places. The results of the operations have been set to missing
+      values.
+      Each place is given by: (Number of times) at (Line):(Column).
+
+NOTE: There were 50 observations read from the data set WORK.INT_RATE.
+NOTE: The data set WORK.INT_RATE has 50 observations and 9 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A consequence of this is a possible data integrity problem.
+NOTE: The query requires remerging summary statistics back with the original data.
+NOTE: Table WORK.INT_RATE created, with 50 rows and 7 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: There were 50 observations read from the data set WORK.INT_RATE.
+NOTE: The data set WORK.INT_RATE has 50 observations and 7 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+263        %rank0(annual_inc);
+
+NOTE: There were 79 observations read from the data set LIB.LOAN_DATA_2007_2014_TRAIN.
+NOTE: The data set WORK.TEMP has 79 observations and 30 variables.
+NOTE: PROCEDURE RANK used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: Table WORK.ANNUAL_INC created, with 50 rows and 7 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 50 observations read from the data set WORK.ANNUAL_INC.
+NOTE: The data set WORK.ANNUAL_INC has 50 observations and 8 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A consequence of this is a possible data integrity problem.
+NOTE: The query requires remerging summary statistics back with the original data.
+NOTE: Table WORK.ANNUAL_INC created, with 50 rows and 7 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: Division by zero detected.
+f_annual_inc=0 avg_var=15552.64 min_var=15552.64 max_var=15552.64 cnt=1 good=0.0192307692 bad=0 WOE=. IV=. _ERROR_=1
+_N_=1
+NOTE: Invalid argument to function LOG(0).
+f_annual_inc=1 avg_var=19383.92 min_var=16670.13 max_var=22097.71 cnt=2 good=0 bad=0.0740740741 WOE=. IV=. _ERROR_=1
+_N_=2
+NOTE: Invalid argument to function LOG(0).
+f_annual_inc=2 avg_var=23263.08 min_var=23263.08 max_var=23263.08 cnt=1 good=0 bad=0.037037037 WOE=. IV=. _ERROR_=1
+_N_=3
+NOTE: Division by zero detected.
+f_annual_inc=3 avg_var=25661.65 min_var=25458.7 max_var=25864.6 cnt=2 good=0.0384615385 bad=0 WOE=. IV=. _ERROR_=1 _N_=4
+NOTE: Invalid argument to function LOG(0).
+f_annual_inc=4 avg_var=25947.43 min_var=25947.43 max_var=25947.43 cnt=1 good=0 bad=0.037037037 WOE=. IV=. _ERROR_=1
+_N_=5
+NOTE: Division by zero detected.
+f_annual_inc=7 avg_var=32460.93 min_var=32460.93 max_var=32460.93 cnt=1 good=0.0192307692 bad=0 WOE=. IV=. _ERROR_=1
+_N_=8
+NOTE: Invalid argument to function LOG(0).
+f_annual_inc=8 avg_var=35351.13 min_var=34851.97 max_var=35850.29 cnt=2 good=0 bad=0.0740740741 WOE=. IV=. _ERROR_=1
+_N_=9
+NOTE: Division by zero detected.
+f_annual_inc=9 avg_var=35860.42 min_var=35860.42 max_var=35860.42 cnt=1 good=0.0192307692 bad=0 WOE=. IV=. _ERROR_=1
+_N_=10
+NOTE: Division by zero detected.
+f_annual_inc=10 avg_var=38565.9 min_var=36844.52 max_var=40287.28 cnt=2 good=0.0384615385 bad=0 WOE=. IV=. _ERROR_=1
+_N_=11
+NOTE: Invalid argument to function LOG(0).
+f_annual_inc=11 avg_var=42158.3 min_var=41000.42 max_var=43316.18 cnt=2 good=0 bad=0.0740740741 WOE=. IV=. _ERROR_=1
+_N_=12
+NOTE: Division by zero detected.
+f_annual_inc=12 avg_var=47450.91 min_var=47450.91 max_var=47450.91 cnt=1 good=0.0192307692 bad=0 WOE=. IV=. _ERROR_=1
+_N_=13
+NOTE: Invalid argument to function LOG(0).
+f_annual_inc=13 avg_var=48248.66 min_var=48015.56 max_var=48481.76 cnt=2 good=0 bad=0.0740740741 WOE=. IV=. _ERROR_=1
+_N_=14
+NOTE: Invalid argument to function LOG(0).
+f_annual_inc=14 avg_var=48658.84 min_var=48658.84 max_var=48658.84 cnt=1 good=0 bad=0.037037037 WOE=. IV=. _ERROR_=1
+_N_=15
+NOTE: Division by zero detected.
+f_annual_inc=17 avg_var=61434.62 min_var=61434.62 max_var=61434.62 cnt=1 good=0.0192307692 bad=0 WOE=. IV=. _ERROR_=1
+_N_=18
+NOTE: Division by zero detected.
+f_annual_inc=19 avg_var=64414.33 min_var=64414.33 max_var=64414.33 cnt=1 good=0.0192307692 bad=0 WOE=. IV=. _ERROR_=1
+_N_=20
+NOTE: Division by zero detected.
+f_annual_inc=20 avg_var=65481.065 min_var=64721.22 max_var=66240.91 cnt=2 good=0.0384615385 bad=0 WOE=. IV=. _ERROR_=1
+_N_=21
+NOTE: Division by zero detected.
+f_annual_inc=21 avg_var=69274.865 min_var=69046.22 max_var=69503.51 cnt=2 good=0.0384615385 bad=0 WOE=. IV=. _ERROR_=1
+_N_=22
+NOTE: Division by zero detected.
+f_annual_inc=22 avg_var=71508.64 min_var=71508.64 max_var=71508.64 cnt=1 good=0.0192307692 bad=0 WOE=. IV=. _ERROR_=1
+_N_=23
+NOTE: Division by zero detected.
+f_annual_inc=23 avg_var=73277.38 min_var=73277.38 max_var=73277.38 cnt=2 good=0.0384615385 bad=0 WOE=. IV=. _ERROR_=1
+_N_=24
+NOTE: Division by zero detected.
+WARNING: Limit set by ERRORS= option reached.  Further errors of this type will not be printed.
+f_annual_inc=24 avg_var=77818.59 min_var=77818.59 max_var=77818.59 cnt=1 good=0.0192307692 bad=0 WOE=. IV=. _ERROR_=1
+_N_=25
+NOTE: Missing values were generated as a result of performing an operation on missing values.
+      Each place is given by: (Number of times) at (Line):(Column).
+NOTE: Mathematical operations could not be performed at the following
+      places. The results of the operations have been set to missing
+      values.
+      Each place is given by: (Number of times) at (Line):(Column).
+
+NOTE: There were 50 observations read from the data set WORK.ANNUAL_INC.
+NOTE: The data set WORK.ANNUAL_INC has 50 observations and 9 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A consequence of this is a possible data integrity problem.
+NOTE: The query requires remerging summary statistics back with the original data.
+NOTE: Table WORK.ANNUAL_INC created, with 50 rows and 7 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: There were 50 observations read from the data set WORK.ANNUAL_INC.
+NOTE: The data set WORK.ANNUAL_INC has 50 observations and 7 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+264        %rank0(mths_since_last_delinq);
+
+NOTE: There were 79 observations read from the data set LIB.LOAN_DATA_2007_2014_TRAIN.
+NOTE: The data set WORK.TEMP has 79 observations and 30 variables.
+NOTE: PROCEDURE RANK used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: Table WORK.MTHS_SINCE_LAST_DELINQ created, with 29 rows and 7 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 29 observations read from the data set WORK.MTHS_SINCE_LAST_DELINQ.
+NOTE: The data set WORK.MTHS_SINCE_LAST_DELINQ has 29 observations and 8 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A consequence of this is a possible data integrity problem.
+NOTE: The query requires remerging summary statistics back with the original data.
+NOTE: Table WORK.MTHS_SINCE_LAST_DELINQ created, with 29 rows and 7 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: Division by zero detected.
+f_mths_since_last_delinq=1 avg_var=2 min_var=2 max_var=2 cnt=1 good=0.0192307692 bad=0 WOE=. IV=. _ERROR_=1 _N_=1
+NOTE: Division by zero detected.
+f_mths_since_last_delinq=2 avg_var=4 min_var=4 max_var=4 cnt=1 good=0.0192307692 bad=0 WOE=. IV=. _ERROR_=1 _N_=2
+NOTE: Invalid argument to function LOG(0).
+f_mths_since_last_delinq=3 avg_var=7 min_var=7 max_var=7 cnt=1 good=0 bad=0.037037037 WOE=. IV=. _ERROR_=1 _N_=3
+NOTE: Division by zero detected.
+f_mths_since_last_delinq=4 avg_var=9 min_var=9 max_var=9 cnt=1 good=0.0192307692 bad=0 WOE=. IV=. _ERROR_=1 _N_=4
+NOTE: Division by zero detected.
+f_mths_since_last_delinq=5 avg_var=10 min_var=10 max_var=10 cnt=1 good=0.0192307692 bad=0 WOE=. IV=. _ERROR_=1 _N_=5
+NOTE: Division by zero detected.
+f_mths_since_last_delinq=7 avg_var=12 min_var=12 max_var=12 cnt=1 good=0.0192307692 bad=0 WOE=. IV=. _ERROR_=1 _N_=6
+NOTE: Division by zero detected.
+f_mths_since_last_delinq=8 avg_var=19 min_var=19 max_var=19 cnt=2 good=0.0384615385 bad=0 WOE=. IV=. _ERROR_=1 _N_=7
+NOTE: Invalid argument to function LOG(0).
+f_mths_since_last_delinq=10 avg_var=21 min_var=21 max_var=21 cnt=1 good=0 bad=0.037037037 WOE=. IV=. _ERROR_=1 _N_=8
+NOTE: Division by zero detected.
+f_mths_since_last_delinq=11 avg_var=23 min_var=23 max_var=23 cnt=1 good=0.0192307692 bad=0 WOE=. IV=. _ERROR_=1 _N_=9
+NOTE: Division by zero detected.
+f_mths_since_last_delinq=13 avg_var=27 min_var=27 max_var=27 cnt=1 good=0.0192307692 bad=0 WOE=. IV=. _ERROR_=1 _N_=10
+NOTE: Division by zero detected.
+f_mths_since_last_delinq=14 avg_var=30 min_var=30 max_var=30 cnt=2 good=0.0384615385 bad=0 WOE=. IV=. _ERROR_=1 _N_=11
+NOTE: Invalid argument to function LOG(0).
+f_mths_since_last_delinq=16 avg_var=31 min_var=31 max_var=31 cnt=1 good=0 bad=0.037037037 WOE=. IV=. _ERROR_=1 _N_=12
+NOTE: Division by zero detected.
+f_mths_since_last_delinq=18 avg_var=32 min_var=32 max_var=32 cnt=2 good=0.0384615385 bad=0 WOE=. IV=. _ERROR_=1 _N_=13
+NOTE: Division by zero detected.
+f_mths_since_last_delinq=22 avg_var=36 min_var=36 max_var=36 cnt=1 good=0.0192307692 bad=0 WOE=. IV=. _ERROR_=1 _N_=15
+NOTE: Division by zero detected.
+f_mths_since_last_delinq=23 avg_var=37 min_var=37 max_var=37 cnt=1 good=0.0192307692 bad=0 WOE=. IV=. _ERROR_=1 _N_=16
+NOTE: Division by zero detected.
+f_mths_since_last_delinq=28 avg_var=39 min_var=39 max_var=39 cnt=1 good=0.0192307692 bad=0 WOE=. IV=. _ERROR_=1 _N_=18
+NOTE: Division by zero detected.
+f_mths_since_last_delinq=29 avg_var=43 min_var=43 max_var=43 cnt=1 good=0.0192307692 bad=0 WOE=. IV=. _ERROR_=1 _N_=19
+NOTE: Division by zero detected.
+f_mths_since_last_delinq=30 avg_var=50 min_var=50 max_var=50 cnt=1 good=0.0192307692 bad=0 WOE=. IV=. _ERROR_=1 _N_=20
+NOTE: Invalid argument to function LOG(0).
+f_mths_since_last_delinq=33 avg_var=51 min_var=51 max_var=51 cnt=3 good=0 bad=0.1111111111 WOE=. IV=. _ERROR_=1 _N_=21
+NOTE: Division by zero detected.
+WARNING: Limit set by ERRORS= option reached.  Further errors of this type will not be printed.
+f_mths_since_last_delinq=35 avg_var=52 min_var=52 max_var=52 cnt=1 good=0.0192307692 bad=0 WOE=. IV=. _ERROR_=1 _N_=22
+NOTE: Missing values were generated as a result of performing an operation on missing values.
+      Each place is given by: (Number of times) at (Line):(Column).
+NOTE: Mathematical operations could not be performed at the following
+      places. The results of the operations have been set to missing
+      values.
+      Each place is given by: (Number of times) at (Line):(Column).
+
+NOTE: There were 29 observations read from the data set WORK.MTHS_SINCE_LAST_DELINQ.
+NOTE: The data set WORK.MTHS_SINCE_LAST_DELINQ has 29 observations and 9 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A consequence of this is a possible data integrity problem.
+NOTE: The query requires remerging summary statistics back with the original data.
+NOTE: Table WORK.MTHS_SINCE_LAST_DELINQ created, with 29 rows and 7 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.03 seconds
+      cpu time            0.03 seconds
+      
+
+NOTE: There were 29 observations read from the data set WORK.MTHS_SINCE_LAST_DELINQ.
+NOTE: The data set WORK.MTHS_SINCE_LAST_DELINQ has 29 observations and 7 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+265
+266        %macro rg (file);
+267        data lib.&file.; set lib.&file.;
+268        /* 2. mnths_issue_d */
+269        format f_mnths_issue_d $20.;
+270        if mnths_issue_d <= 37 then f_mnths_issue_d = '0-37';
+271        else if mnths_issue_d <= 39 then f_mnths_issue_d = '38-39';
+272        else if mnths_issue_d <= 41 then f_mnths_issue_d = '40-41';
+273        else if mnths_issue_d <= 48 then f_mnths_issue_d = '42-48';
+274        else if mnths_issue_d <= 52 then f_mnths_issue_d = '49-52';
+275        else if mnths_issue_d <= 64 then f_mnths_issue_d = '53-64';
+276        else if mnths_issue_d <= 85 then f_mnths_issue_d = '65-85';
+277        else f_mnths_issue_d = '86+';
+278
+279        /* 3. int_rate */
+280        format f_int_rate $20.;
+281        if int_rate <= 9.548 then f_int_rate = '0-9.548';
+282        else if int_rate <= 12.025 then f_int_rate = '9.548-12.025';
+283        else if int_rate <= 15.740 then f_int_rate = '12.025-15.740';
+284        else if int_rate <= 20.281 then f_int_rate = '15.740-20.281';
+285        else f_int_rate = '20.281+';
+286
+287        /* 4. annual_inc */
+288        format f_annual_inc $20.;
+289        if annual_inc <=20000 then f_annual_inc = '0-20K';
+290        else if annual_inc <=30000 then f_annual_inc = '20-30K';
+291        else if annual_inc <=40000 then f_annual_inc = '30-40K';
+292        else if annual_inc <=50000 then f_annual_inc = '40-50K';
+293        else if annual_inc <=60000 then f_annual_inc = '50-60K';
+294        else if annual_inc <=70000 then f_annual_inc = '60-70K';
+295        else if annual_inc <=80000 then f_annual_inc = '70-80K';
+296        else if annual_inc <=90000 then f_annual_inc = '80-90K';
+297        else if annual_inc <=100000 then f_annual_inc = '90-100K';
+298        else if annual_inc <=120000 then f_annual_inc = '100-120K';
+299        else if annual_inc <=140000 then f_annual_inc = '120-140K';
+300        else f_annual_inc = '140+K';
+301
+302        /* 5. mths_since_last_delinq */
+303        format f_mths_since_last_delinq $20.;
+304        if mths_since_last_delinq = . then f_mths_since_last_delinq = 'MISSING';
+305        else if mths_since_last_delinq <= 3 then f_mths_since_last_delinq = '0-3';
+306        else if mths_since_last_delinq <= 30 then f_mths_since_last_delinq = '4-30';
+307        else if mths_since_last_delinq <= 56 then f_mths_since_last_delinq = '31-56';
+308        else f_mths_since_last_delinq = '57+';
+309
+310        /* 6. dti */
+311        format f_dti $20.;
+312        if dti <= 1.4 then f_dti = '0-1.4';
+313        else if dti <= 3.5 then f_dti = '1.4-3.5';
+314        else if dti <= 7.7 then f_dti = '3.5-7.7';
+315        else if dti <= 10.5 then f_dti = '7.7-10.5';
+316        else if dti <= 16.1 then f_dti = '10.5-16.1';
+317        else if dti <= 20.3 then f_dti = '16.1-20.3';
+318        else if dti <= 21.7 then f_dti = '20.3-21.7';
+319        else if dti <= 22.4 then f_dti = '21.7-22.4';
+320        else if dti <= 35 then f_dti = '22.4-35';
+321        else f_dti = '35+';
+322
+323        /* 7. mths_since_last_record */
+324        format f_mths_since_last_record $20.;
+325        if mths_since_last_record = . then f_mths_since_last_record = 'MISSING';
+326        else if mths_since_last_record <= 2 then f_mths_since_last_record = '0-2';
+327        else if mths_since_last_record <= 20 then f_mths_since_last_record = '2-20';
+328        else if mths_since_last_record <= 31 then f_mths_since_last_record = '20-31';
+329        else if mths_since_last_record <= 80 then f_mths_since_last_record = '31-80';
+330        else if mths_since_last_record <= 86 then f_mths_since_last_record = '80-86';
+331        else f_mths_since_last_record = '86+';
+332
+333        /* 8. mnths_earliest_cr_line */
+334        format f_mnths_earliest_cr_line $20.;
+335        if mnths_earliest_cr_line < 141 then f_mnths_earliest_cr_line = '0-140';
+336        else if mnths_earliest_cr_line < 165 then f_mnths_earliest_cr_line = '141-164';
+337        else if mnths_earliest_cr_line < 248 then f_mnths_earliest_cr_line = '165-247';
+338        else if mnths_earliest_cr_line < 271 then f_mnths_earliest_cr_line = '248-270';
+339        else if mnths_earliest_cr_line < 353 then f_mnths_earliest_cr_line = '271-352';
+340        else f_mnths_earliest_cr_line = '353+';
+341
+342        /* 9. delinq_2yrs */
+343        format f_delinq_2yrs $20.;
+344        if delinq_2yrs = 0 then f_delinq_2yrs = '0';
+345        else if delinq_2yrs <= 3 then f_delinq_2yrs = '1-3';
+346        else f_delinq_2yrs = '4+';
+347
+348        /* 10. delinq_2yrs */
+349        format f_inq_last_6mths $20.;
+350        if inq_last_6mths = 0 then f_inq_last_6mths = '0';
+351        else if inq_last_6mths <= 2 then f_inq_last_6mths = '1-2';
+352        else if inq_last_6mths <= 6 then f_inq_last_6mths = '3-6';
+353        else f_inq_last_6mths = '7+';
+354
+355        /* 11. total_rev_hi_lim */
+356        format f_total_rev_hi_lim $20.;
+357        if total_rev_hi_lim <= 5000 then f_total_rev_hi_lim = '0-5K';
+358        else if total_rev_hi_lim <= 10000 then f_total_rev_hi_lim = '5-10K';
+359        else if total_rev_hi_lim <= 20000 then f_total_rev_hi_lim = '10-20K';
+360        else if total_rev_hi_lim <= 30000 then f_total_rev_hi_lim = '20-30K';
+361        else if total_rev_hi_lim <= 40000 then f_total_rev_hi_lim = '30-40K';
+362        else if total_rev_hi_lim <= 55000 then f_total_rev_hi_lim = '40-55K';
+363        else if total_rev_hi_lim <= 95000 then f_total_rev_hi_lim = '55-95K';
+364        else f_total_rev_hi_lim = '95K+';
+365
+366        /* 12. acc_now_delinq */
+367        if acc_now_delinq = 0 then f_acc_now_delinq = '0';
+368        else f_acc_now_delinq = '1';
+369
+370        /* 13. open_acc */
+371        format f_open_acc $20.;
+372        if open_acc = 0 then f_open_acc = '0';
+373        else if open_acc <= 3 then f_open_acc = '1-3';
+374        else if open_acc <= 12 then f_open_acc = '4-12';
+375        else if open_acc <= 17 then f_open_acc = '13-17';
+376        else if open_acc <= 22 then f_open_acc = '18-22';
+377        else if open_acc <= 25 then f_open_acc = '23-25';
+378        else if open_acc <= 30 then f_open_acc = '26-30';
+379        else f_open_acc = '31+';
+380
+381        /* 14. pub_rec */
+382        format f_pub_rec $20.;
+383        if pub_rec <= 2 then f_pub_rec = '0-2';
+384        else if pub_rec <= 4 then f_pub_rec = '3-4';
+385        else f_pub_rec = '5+';
+386
+387        /* 15. total_acc */
+388        format f_total_acc $20.;
+389        if total_acc <= 27 then f_total_acc = '0-27';
+390        else if total_acc <= 51 then f_total_acc = '28-51';
+391        else f_total_acc = '52';
+392        run;
+393
+394        %mend;
+395        %rg(loan_data_2007_2014_train);
+
+NOTE: There were 79 observations read from the data set LIB.LOAN_DATA_2007_2014_TRAIN.
+NOTE: The data set LIB.LOAN_DATA_2007_2014_TRAIN has 79 observations and 43 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+396        %rg(loan_data_2007_2014_test);
+
+NOTE: There were 20 observations read from the data set LIB.LOAN_DATA_2007_2014_TEST.
+NOTE: The data set LIB.LOAN_DATA_2007_2014_TEST has 20 observations and 43 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+397        %rg(loan_data_2015_train);
+
+NOTE: There were 79 observations read from the data set LIB.LOAN_DATA_2015_TRAIN.
+NOTE: The data set LIB.LOAN_DATA_2015_TRAIN has 79 observations and 43 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+398        %rg(loan_data_2015_test);
+
+NOTE: There were 20 observations read from the data set LIB.LOAN_DATA_2015_TEST.
+NOTE: The data set LIB.LOAN_DATA_2015_TEST has 20 observations and 43 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+399
+400        /* 16. discrete */
+401        %let file = loan_data_2007_2014_train;
+402        %macro woe_disc(var);
+403        proc sql; create table &var. as select &var., count(good_bad) as cnt,
+404        sum(good_bad) as cnt_good, avg(good_bad) as avg_good
+405        from lib.&file. group by &var.; quit;
+406        data &var.; set &var.; cnt_bad = cnt - cnt_good; run;
+407        proc sql; create table &var. as select &var., cnt,
+408        cnt_good / sum(cnt_good) as good, cnt_bad / sum(cnt_bad) as bad
+409        from &var.; quit;
+410        data &var.; set &var.; WOE = log(good/bad); IV = (good-bad)*WOE; run;
+411        proc sql; create table &var. as select &var., cnt, WOE,
+412        sum(IV) as IV from &var.; quit;
+413        proc sort data=&var.; by descending WOE; run;
+414        %mend;
+415
+416        /* %woe_disc(f_mnths_issue_d); */
+417        /* %woe_disc(f_int_rate); */
+418        /* %woe_disc(f_annual_inc); */
+419        /* %woe_disc(f_mths_since_last_delinq); */
+420        /* %woe_disc(f_dti); */
+421        /* %woe_disc(f_mths_since_last_record); */
+422        /* %woe_disc(f_mnths_earliest_cr_line); */
+423        /* %woe_disc(f_delinq_2yrs); */
+424        /* %woe_disc(f_inq_last_6mths); */
+425        /* %woe_disc(f_total_rev_hi_lim); */
+426        /* %woe_disc(f_acc_now_delinq); */
+427        /* %woe_disc(f_open_acc); */
+428        /* %woe_disc(f_pub_rec); */
+429        /* %woe_disc(f_total_acc); */
