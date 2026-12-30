@@ -1,0 +1,1 @@
+{"bundle":"t002_data_prep2","source_file":"2_data_prep2.sas","source_blob_sha":"cfcfd04f61ca01676e094d358c5b7e5e663300c0","source_commit":"00b6498096b6038b3a7df8621318d4674a399d90","notes":"Whole script; autoexec.sas supplies a small mock sample of the split train/test loan tables that 2_data_prep1.sas leaves behind, and the libname path points at the working directory."}

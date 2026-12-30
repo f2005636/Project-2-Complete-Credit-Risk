@@ -1,0 +1,75 @@
+1          /* the sample tables below are each under 100 rows, so no obs= cap is needed */
+2
+3          /* sample of the binned loan tables that 2_data_prep2.sas leaves in the lib folder */
+4          libname lib ".";
+NOTE: Libref LIB was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_b5d67493070f47eeb2d07826330f830f
+5
+6          data lib.loan_data_2007_2014_train;
+7            infile datalines dsd truncover;
+8            length id 8 good_bad 8 grade $20 home_ownership $20 verification_status $20 initial_list_status $20 purpose $20 addr_state $20 term $20 emp_length $20 f_mnths_issue_d $20 f_int_rate $20 f_annual_inc $20 f_mths_since_last_delinq $20 f_dti $20 f_mths_since_last_record $20 f_mnths_earliest_cr_line $20 f_inq_last_6mths $20 f_acc_now_delinq $20;
+9            input id good_bad grade home_ownership verification_status initial_list_status purpose addr_state term emp_length f_mnths_issue_d f_int_rate f_annual_inc f_mths_since_last_delinq f_dti f_mths_since_last_record f_mnths_earliest_cr_line f_inq_last_6mths f_acc_now_delinq;
+10         datalines4;
+111        ;;;;
+112        run;
+
+NOTE: The data set LIB.LOAN_DATA_2007_2014_TRAIN has 100 observations and 19 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+113
+114
+115        options compress=yes;
+NOTE: Option COMPRESS changed to YES.
+116        options YEARCUTOFF=1970;
+NOTE: Option YEARCUTOFF changed to 1970.
+117        libname lib ".";
+NOTE: Libref LIB was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_b5d67493070f47eeb2d07826330f830f
+118        proc contents data=lib.loan_data_2007_2014_train; run;
+NOTE: PROCEDURE CONTENTS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+119
+120        /* 1. train model */
+121        proc logistic data=lib.loan_data_2007_2014_train desc outmodel=pd_model;
+122        class /*char*/ grade (ref='G')
+123        home_ownership (ref='RENT')
+124        verification_status (ref='Verified')
+125        initial_list_status (ref='f')
+126        purpose (ref='ED_SB_WD_RE_MO_HO')
+127        addr_state (ref='ND_NE_IA_NV_FL_HI_AL')
+128        term (ref='60')
+129        emp_length (ref='0')
+130        /*num*/ F_MNTHS_ISSUE_D (ref='65-85')
+131        f_int_rate (ref='20.281+')
+132        f_annual_inc (ref='0-20K')
+133        f_mths_since_last_delinq (ref='0-3')
+134        f_dti (ref='22.4-35')
+135        f_mths_since_last_record (ref='0-2')
+136        f_mnths_earliest_cr_line (ref='0-140')
+137        f_inq_last_6mths (ref='7+')
+138        f_acc_now_delinq (ref='0') / param=reference;
+139
+140        model good_bad =
+141        /*char*/ grade home_ownership verification_status initial_list_status
+142        purpose addr_state term emp_length
+143        /*num*/ F_MNTHS_ISSUE_D f_int_rate f_annual_inc f_mths_since_last_delinq
+144        f_dti f_mths_since_last_record f_mnths_earliest_cr_line
+145        f_inq_last_6mths f_acc_now_delinq ; run;
+NOTE: PROC LOGISTIC is modeling the probability that good_bad=1.
+NOTE: Convergence criterion (GCONV=1E-8) satisfied.
+NOTE: The data set WORK.PD_MODEL has 2040 observations and 19 variables.
+NOTE: There were 100 observations read from the data set LIB.LOAN_DATA_2007_2014_TRAIN.
+NOTE: PROCEDURE LOGISTIC used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+146

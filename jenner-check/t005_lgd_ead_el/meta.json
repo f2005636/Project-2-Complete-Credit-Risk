@@ -1,0 +1,1 @@
+{"bundle":"t005_lgd_ead_el","source_file":"4_lgd_ead_el.sas","source_blob_sha":"9e9d602b570a79a67ce4dfcf30f41d8dc4f61eb3","source_commit":"00b6498096b6038b3a7df8621318d4674a399d90","notes":"Whole script; autoexec.sas supplies a small mock sample of the four loan tables; libname path points at the working directory."}

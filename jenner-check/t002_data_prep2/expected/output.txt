@@ -1,0 +1,61 @@
+                                                   The Jenner System            07:15 Wednesday, December 30, 2026     1
+
+                                                 The CONTENTS Procedure
+
+                    Data Set Name        LIB.LOAN_DATA_2007_2014_TRAIN    Observations          79
+                    Member Type          DATA                             Variables             29
+                    Engine               PARQUET                          Indexes               0
+                    Created              12/30/2026 07:15:30              Observation Length    376
+                    Last Modified        12/30/2026 07:15:30              Deleted Observations  0
+                    Protection                                            Compressed            NO
+                    Data Set Type                                         Sorted                NO
+                    Label
+                    Encoding             utf-8  Unicode (UTF-8)
+
+
+                                           Engine/Host Dependent Information
+
+                               Data Set Page Size  32768
+                               Max Obs per Page    87
+                               Filename            ././loan_data_2007_2014_train.parquet
+                               Release Created     1.5.150
+                               Host Created        LINUX
+                               Inode Number        2067627
+                               Access Permission   rw-r--r--
+                               File Size (bytes)   23940
+
+
+                                      Alphabetic List of Variables and Attributes
+
+                                       #    Variable                  Type    Len
+
+                                      12    acc_now_delinq            Num       8
+                                       1    addr_state                Char     20
+                                      11    annual_inc                Num       8
+                                      13    delinq_2yrs               Num       8
+                                      19    dti                       Num       8
+                                      29    emp_length                Char     20
+                                      10    funded_amnt               Num       8
+                                      27    good_bad                  Num       8
+                                       4    grade                     Char     20
+                                       5    home_ownership            Char     20
+                                       2    id                        Num       8
+                                       6    initial_list_status       Char     20
+                                      14    inq_last_6mths            Num       8
+                                      18    int_rate                  Num       8
+                                       3    loan_status               Char     40
+                                      24    mnths_earliest_cr_line    Num       8
+                                      25    mnths_issue_d             Num       8
+                                      20    mths_since_last_delinq    Num       8
+                                      21    mths_since_last_record    Num       8
+                                      15    open_acc                  Num       8
+                                      16    pub_rec                   Num       8
+                                       7    purpose                   Char     20
+                                      22    recoveries                Num       8
+                                       8    sub_grade                 Char     20
+                                      28    term                      Char     20
+                                      17    total_acc                 Num       8
+                                      23    total_rec_prncp           Num       8
+                                      26    total_rev_hi_lim          Num       8
+                                       9    verification_status       Char     20
+

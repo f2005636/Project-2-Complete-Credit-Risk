@@ -1,0 +1,1 @@
+{"bundle":"t004_pd_psi","source_file":"3_pd_model.sas","source_blob_sha":"dd26c1f9a1d961167da290db19875958e2ffbefe","source_commit":"00b6498096b6038b3a7df8621318d4674a399d90","notes":"Lines 1-3 and 51-end (2015 union, population stability index macros); autoexec.sas supplies mock binned train/2015 tables; libname path points at the working directory."}

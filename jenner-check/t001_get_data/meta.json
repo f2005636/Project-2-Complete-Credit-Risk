@@ -1,0 +1,1 @@
+{"bundle":"t001_get_data","source_file":"1_get_data.sas","source_blob_sha":"0b26d31b1d3cf761e511451bea6c000ae6f5531f","source_commit":"00b6498096b6038b3a7df8621318d4674a399d90","notes":"Whole script; the raw loan CSVs are written out by autoexec.sas from a small mock sample, and the path edits point libname and PROC IMPORT at the working directory."}

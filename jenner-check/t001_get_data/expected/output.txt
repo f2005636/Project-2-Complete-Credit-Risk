@@ -1,0 +1,621 @@
+                                                   The Jenner System            07:15 Wednesday, December 30, 2026     1
+
+                                                   The FREQ Procedure
+
+                                                                   Cumulative    Cumulative
+                            emp_length    Frequency     Percent     Frequency      Percent
+                            ---------------------------------------------------------------
+                                     0           2        6.67             2         6.67
+                                     1           3       10.00             5        16.67
+                                     2           2        6.67             7        23.33
+                                     3           1        3.33             8        26.67
+                                     4           2        6.67            10        33.33
+                                     5           4       13.33            14        46.67
+                                     6           2        6.67            16        53.33
+                                     7           3       10.00            19        63.33
+                                     8           1        3.33            20        66.67
+                                     9           6       20.00            26        86.67
+                                    10           4       13.33            30       100.00
+
+                                                   The Jenner System            07:15 Wednesday, December 30, 2026     2
+
+                                                   The FREQ Procedure
+
+                                                                Cumulative    Cumulative
+                               term    Frequency     Percent     Frequency      Percent
+                               ---------------------------------------------------------
+                                 36          17       56.67            17        56.67
+                                 60          13       43.33            30       100.00
+
+                                                   The Jenner System            07:15 Wednesday, December 30, 2026     3
+
+                                                  The MEANS Procedure
+
+                                       Analysis Variable : mnths_earliest_cr_line
+
+                            N            Mean         Std Dev         Minimum         Maximum
+                           ------------------------------------------------------------------
+                           30     227.9000000      98.1376057      88.0000000     387.0000000
+                           ------------------------------------------------------------------
+
+
+                                                   The Jenner System            07:15 Wednesday, December 30, 2026     4
+
+                                                  The MEANS Procedure
+
+                                       Analysis Variable : mnths_earliest_cr_line
+
+                            N            Mean         Std Dev         Minimum         Maximum
+                           ------------------------------------------------------------------
+                           30     227.9000000      98.1376057      88.0000000     387.0000000
+                           ------------------------------------------------------------------
+
+
+                                                   The Jenner System            07:15 Wednesday, December 30, 2026     5
+
+                                                  The MEANS Procedure
+
+                                           Analysis Variable : mnths_issue_d
+
+                            N            Mean         Std Dev         Minimum         Maximum
+                           ------------------------------------------------------------------
+                           30      56.6666667      10.7649922      37.0000000      71.0000000
+                           ------------------------------------------------------------------
+
+
+                                                   The Jenner System            07:15 Wednesday, December 30, 2026     6
+
+                                                   The FREQ Procedure
+
+                                                                   Cumulative    Cumulative
+                            addr_state    Frequency     Percent     Frequency      Percent
+                            ---------------------------------------------------------------
+                            AR                   2        6.67             2         6.67
+                            CA                   1        3.33             3        10.00
+                            GA                   3       10.00             6        20.00
+                            IL                   2        6.67             8        26.67
+                            KS                   1        3.33             9        30.00
+                            ND                   3       10.00            12        40.00
+                            NJ                   1        3.33            13        43.33
+                            NY                   1        3.33            14        46.67
+                            OK                   3       10.00            17        56.67
+                            PA                   2        6.67            19        63.33
+                            RI                   1        3.33            20        66.67
+                            TX                   3       10.00            23        76.67
+                            UT                   2        6.67            25        83.33
+                            VA                   2        6.67            27        90.00
+                            WI                   1        3.33            28        93.33
+                            WV                   2        6.67            30       100.00
+
+                                                   The Jenner System            07:15 Wednesday, December 30, 2026     7
+
+                                                   The FREQ Procedure
+
+                                                                 Cumulative    Cumulative
+                               grade    Frequency     Percent     Frequency      Percent
+                               ----------------------------------------------------------
+                               A               3       10.00             3        10.00
+                               B               7       23.33            10        33.33
+                               C               5       16.67            15        50.00
+                               D               6       20.00            21        70.00
+                               E               6       20.00            27        90.00
+                               F               1        3.33            28        93.33
+                               G               2        6.67            30       100.00
+
+                                                   The Jenner System            07:15 Wednesday, December 30, 2026     8
+
+                                                   The FREQ Procedure
+
+                                                                     Cumulative    Cumulative
+                          home_ownership    Frequency     Percent     Frequency      Percent
+                          -------------------------------------------------------------------
+                          ANY                      1        3.33             1         3.33
+                          MORTGAGE                 4       13.33             5        16.67
+                          OTHER                    7       23.33            12        40.00
+                          OWN                      7       23.33            19        63.33
+                          RENT                    11       36.67            30       100.00
+
+                                                   The Jenner System            07:15 Wednesday, December 30, 2026     9
+
+                                                   The FREQ Procedure
+
+                                                                        Cumulative    Cumulative
+                        initial_list_status    Frequency     Percent     Frequency      Percent
+                        ------------------------------------------------------------------------
+                        f                            10       33.33            10        33.33
+                        w                            20       66.67            30       100.00
+
+                                                   The Jenner System            07:15 Wednesday, December 30, 2026    10
+
+                                                   The FREQ Procedure
+
+                                                                                        Cumulative    Cumulative
+        loan_status                                            Frequency     Percent     Frequency      Percent
+        --------------------------------------------------------------------------------------------------------
+        Charged Off                                                   5       16.67             5        16.67
+        Current                                                       4       13.33             9        30.00
+        Default                                                       1        3.33            10        33.33
+        Does not meet the credit policy. Status:Charged Off           5       16.67            15        50.00
+        Fully Paid                                                   15       50.00            30       100.00
+
+                                                   The Jenner System            07:15 Wednesday, December 30, 2026    11
+
+                                                   The FREQ Procedure
+
+                                                                       Cumulative    Cumulative
+                        purpose               Frequency     Percent     Frequency      Percent
+                        -----------------------------------------------------------------------
+                        car                          2        6.67             2         6.67
+                        credit_card                  1        3.33             3        10.00
+                        debt_consolidation           5       16.67             8        26.67
+                        home_improvement             5       16.67            13        43.33
+                        house                        4       13.33            17        56.67
+                        major_purchase               2        6.67            19        63.33
+                        medical                      1        3.33            20        66.67
+                        moving                       3       10.00            23        76.67
+                        other                        1        3.33            24        80.00
+                        small_business               2        6.67            26        86.67
+                        vacation                     2        6.67            28        93.33
+                        wedding                      2        6.67            30       100.00
+
+                                                   The Jenner System            07:15 Wednesday, December 30, 2026    12
+
+                                                   The FREQ Procedure
+
+                                                                   Cumulative    Cumulative
+                             sub_grade    Frequency     Percent     Frequency      Percent
+                             --------------------------------------------------------------
+                             A1                  1        3.33             1         3.33
+                             A2                  1        3.33             2         6.67
+                             A5                  1        3.33             3        10.00
+                             B1                  1        3.33             4        13.33
+                             B2                  1        3.33             5        16.67
+                             B3                  4       13.33             9        30.00
+                             B5                  1        3.33            10        33.33
+                             C1                  1        3.33            11        36.67
+                             C3                  3       10.00            14        46.67
+                             C4                  1        3.33            15        50.00
+                             D1                  1        3.33            16        53.33
+                             D3                  3       10.00            19        63.33
+                             D5                  2        6.67            21        70.00
+                             E1                  1        3.33            22        73.33
+                             E2                  3       10.00            25        83.33
+                             E5                  2        6.67            27        90.00
+                             F1                  1        3.33            28        93.33
+                             G4                  2        6.67            30       100.00
+
+                                                   The Jenner System            07:15 Wednesday, December 30, 2026    13
+
+                                                   The FREQ Procedure
+
+                                                                        Cumulative    Cumulative
+                        verification_status    Frequency     Percent     Frequency      Percent
+                        ------------------------------------------------------------------------
+                        Not Verified                 12       40.00            12        40.00
+                        Source Verified               7       23.33            19        63.33
+                        Verified                     11       36.67            30       100.00
+
+                                                   The Jenner System            07:15 Wednesday, December 30, 2026    14
+
+     cnt
+--------
+      30
+
+                                                   The Jenner System            07:15 Wednesday, December 30, 2026    15
+
+                                                  The MEANS Procedure
+
+                                             Analysis Variable : annual_inc
+
+                            N            Mean         Std Dev         Minimum         Maximum
+                           ------------------------------------------------------------------
+                           30        75302.82        38208.63        15552.64       135919.03
+                           ------------------------------------------------------------------
+
+
+                                                   The Jenner System            07:15 Wednesday, December 30, 2026    16
+
+                                                  The MEANS Procedure
+
+                                           Analysis Variable : acc_now_delinq
+
+                            N            Mean         Std Dev         Minimum         Maximum
+                           ------------------------------------------------------------------
+                           30       0.2333333       0.4301831               0       1.0000000
+                           ------------------------------------------------------------------
+
+
+                                                   The Jenner System            07:15 Wednesday, December 30, 2026    17
+
+                                                  The MEANS Procedure
+
+                                            Analysis Variable : delinq_2yrs
+
+                            N            Mean         Std Dev         Minimum         Maximum
+                           ------------------------------------------------------------------
+                           30       1.7000000       1.4419814               0       4.0000000
+                           ------------------------------------------------------------------
+
+
+                                                   The Jenner System            07:15 Wednesday, December 30, 2026    18
+
+                                                  The MEANS Procedure
+
+                                       Analysis Variable : mnths_earliest_cr_line
+
+                            N            Mean         Std Dev         Minimum         Maximum
+                           ------------------------------------------------------------------
+                           30     227.9000000      98.1376057      88.0000000     387.0000000
+                           ------------------------------------------------------------------
+
+
+                                                   The Jenner System            07:15 Wednesday, December 30, 2026    19
+
+                                                  The MEANS Procedure
+
+                                             Analysis Variable : emp_length
+
+                            N            Mean         Std Dev         Minimum         Maximum
+                           ------------------------------------------------------------------
+                           30       5.7666667       3.3392476               0      10.0000000
+                           ------------------------------------------------------------------
+
+
+                                                   The Jenner System            07:15 Wednesday, December 30, 2026    20
+
+                                                  The MEANS Procedure
+
+                                           Analysis Variable : inq_last_6mths
+
+                            N            Mean         Std Dev         Minimum         Maximum
+                           ------------------------------------------------------------------
+                           30       2.8000000       2.3252734               0       7.0000000
+                           ------------------------------------------------------------------
+
+
+                                                   The Jenner System            07:15 Wednesday, December 30, 2026    21
+
+                                                  The MEANS Procedure
+
+                                              Analysis Variable : open_acc
+
+                            N            Mean         Std Dev         Minimum         Maximum
+                           ------------------------------------------------------------------
+                           30      17.6666667       9.6502040       1.0000000      30.0000000
+                           ------------------------------------------------------------------
+
+
+                                                   The Jenner System            07:15 Wednesday, December 30, 2026    22
+
+                                                  The MEANS Procedure
+
+                                              Analysis Variable : pub_rec
+
+                            N            Mean         Std Dev         Minimum         Maximum
+                           ------------------------------------------------------------------
+                           30       1.6000000       1.7927055               0       5.0000000
+                           ------------------------------------------------------------------
+
+
+                                                   The Jenner System            07:15 Wednesday, December 30, 2026    23
+
+                                                  The MEANS Procedure
+
+                                             Analysis Variable : total_acc
+
+                            N            Mean         Std Dev         Minimum         Maximum
+                           ------------------------------------------------------------------
+                           30      30.9333333      15.3711179       5.0000000      54.0000000
+                           ------------------------------------------------------------------
+
+
+                                                   The Jenner System            07:15 Wednesday, December 30, 2026    24
+
+                                                   The FREQ Procedure
+
+                                                                   Cumulative    Cumulative
+                            emp_length    Frequency     Percent     Frequency      Percent
+                            ---------------------------------------------------------------
+                                     0           2        6.67             2         6.67
+                                     1           4       13.33             6        20.00
+                                     2           3       10.00             9        30.00
+                                     3           2        6.67            11        36.67
+                                     4           1        3.33            12        40.00
+                                     5           3       10.00            15        50.00
+                                     6           2        6.67            17        56.67
+                                     7           2        6.67            19        63.33
+                                     8           2        6.67            21        70.00
+                                     9           6       20.00            27        90.00
+                                    10           3       10.00            30       100.00
+
+                                                   The Jenner System            07:15 Wednesday, December 30, 2026    25
+
+                                                   The FREQ Procedure
+
+                                                                Cumulative    Cumulative
+                               term    Frequency     Percent     Frequency      Percent
+                               ---------------------------------------------------------
+                                 36          16       53.33            16        53.33
+                                 60          14       46.67            30       100.00
+
+                                                   The Jenner System            07:15 Wednesday, December 30, 2026    26
+
+                                                  The MEANS Procedure
+
+                                       Analysis Variable : mnths_earliest_cr_line
+
+                            N            Mean         Std Dev         Minimum         Maximum
+                           ------------------------------------------------------------------
+                           30     223.0000000      92.6361068      88.0000000     360.0000000
+                           ------------------------------------------------------------------
+
+
+                                                   The Jenner System            07:15 Wednesday, December 30, 2026    27
+
+                                                  The MEANS Procedure
+
+                                       Analysis Variable : mnths_earliest_cr_line
+
+                            N            Mean         Std Dev         Minimum         Maximum
+                           ------------------------------------------------------------------
+                           30     223.0000000      92.6361068      88.0000000     360.0000000
+                           ------------------------------------------------------------------
+
+
+                                                   The Jenner System            07:15 Wednesday, December 30, 2026    28
+
+                                                  The MEANS Procedure
+
+                                           Analysis Variable : mnths_issue_d
+
+                            N            Mean         Std Dev         Minimum         Maximum
+                           ------------------------------------------------------------------
+                           30      29.4000000       3.3896394      24.0000000      35.0000000
+                           ------------------------------------------------------------------
+
+
+                                                   The Jenner System            07:15 Wednesday, December 30, 2026    29
+
+                                                   The FREQ Procedure
+
+                                                                   Cumulative    Cumulative
+                            addr_state    Frequency     Percent     Frequency      Percent
+                            ---------------------------------------------------------------
+                            AR                   2        6.67             2         6.67
+                            CA                   1        3.33             3        10.00
+                            FL                   1        3.33             4        13.33
+                            GA                   2        6.67             6        20.00
+                            IL                   2        6.67             8        26.67
+                            KS                   1        3.33             9        30.00
+                            ND                   3       10.00            12        40.00
+                            NJ                   1        3.33            13        43.33
+                            NM                   2        6.67            15        50.00
+                            NY                   1        3.33            16        53.33
+                            OK                   1        3.33            17        56.67
+                            PA                   2        6.67            19        63.33
+                            RI                   1        3.33            20        66.67
+                            TX                   5       16.67            25        83.33
+                            UT                   2        6.67            27        90.00
+                            VA                   1        3.33            28        93.33
+                            WI                   1        3.33            29        96.67
+                            WV                   1        3.33            30       100.00
+
+                                                   The Jenner System            07:15 Wednesday, December 30, 2026    30
+
+                                                   The FREQ Procedure
+
+                                                                 Cumulative    Cumulative
+                               grade    Frequency     Percent     Frequency      Percent
+                               ----------------------------------------------------------
+                               A               3       10.00             3        10.00
+                               B               8       26.67            11        36.67
+                               C               7       23.33            18        60.00
+                               D               3       10.00            21        70.00
+                               E               3       10.00            24        80.00
+                               F               4       13.33            28        93.33
+                               G               2        6.67            30       100.00
+
+                                                   The Jenner System            07:15 Wednesday, December 30, 2026    31
+
+                                                   The FREQ Procedure
+
+                                                                     Cumulative    Cumulative
+                          home_ownership    Frequency     Percent     Frequency      Percent
+                          -------------------------------------------------------------------
+                          ANY                      2        6.67             2         6.67
+                          MORTGAGE                 5       16.67             7        23.33
+                          OTHER                    6       20.00            13        43.33
+                          OWN                      7       23.33            20        66.67
+                          RENT                    10       33.33            30       100.00
+
+                                                   The Jenner System            07:15 Wednesday, December 30, 2026    32
+
+                                                   The FREQ Procedure
+
+                                                                        Cumulative    Cumulative
+                        initial_list_status    Frequency     Percent     Frequency      Percent
+                        ------------------------------------------------------------------------
+                        f                            17       56.67            17        56.67
+                        w                            13       43.33            30       100.00
+
+                                                   The Jenner System            07:15 Wednesday, December 30, 2026    33
+
+                                                   The FREQ Procedure
+
+                                                                                        Cumulative    Cumulative
+        loan_status                                            Frequency     Percent     Frequency      Percent
+        --------------------------------------------------------------------------------------------------------
+        Charged Off                                                   4       13.33             4        13.33
+        Current                                                       4       13.33             8        26.67
+        Default                                                       2        6.67            10        33.33
+        Does not meet the credit policy. Status:Charged Off           4       13.33            14        46.67
+        Fully Paid                                                   16       53.33            30       100.00
+
+                                                   The Jenner System            07:15 Wednesday, December 30, 2026    34
+
+                                                   The FREQ Procedure
+
+                                                                       Cumulative    Cumulative
+                        purpose               Frequency     Percent     Frequency      Percent
+                        -----------------------------------------------------------------------
+                        car                          2        6.67             2         6.67
+                        credit_card                  1        3.33             3        10.00
+                        debt_consolidation           5       16.67             8        26.67
+                        home_improvement             2        6.67            10        33.33
+                        house                        2        6.67            12        40.00
+                        major_purchase               3       10.00            15        50.00
+                        medical                      2        6.67            17        56.67
+                        moving                       6       20.00            23        76.67
+                        other                        2        6.67            25        83.33
+                        small_business               2        6.67            27        90.00
+                        vacation                     3       10.00            30       100.00
+
+                                                   The Jenner System            07:15 Wednesday, December 30, 2026    35
+
+                                                   The FREQ Procedure
+
+                                                                   Cumulative    Cumulative
+                             sub_grade    Frequency     Percent     Frequency      Percent
+                             --------------------------------------------------------------
+                             A1                  1        3.33             1         3.33
+                             A2                  2        6.67             3        10.00
+                             B1                  1        3.33             4        13.33
+                             B2                  2        6.67             6        20.00
+                             B3                  4       13.33            10        33.33
+                             B5                  1        3.33            11        36.67
+                             C1                  1        3.33            12        40.00
+                             C3                  3       10.00            15        50.00
+                             C4                  3       10.00            18        60.00
+                             D3                  1        3.33            19        63.33
+                             D5                  2        6.67            21        70.00
+                             E2                  2        6.67            23        76.67
+                             E5                  1        3.33            24        80.00
+                             F1                  3       10.00            27        90.00
+                             F3                  1        3.33            28        93.33
+                             G1                  1        3.33            29        96.67
+                             G4                  1        3.33            30       100.00
+
+                                                   The Jenner System            07:15 Wednesday, December 30, 2026    36
+
+                                                   The FREQ Procedure
+
+                                                                        Cumulative    Cumulative
+                        verification_status    Frequency     Percent     Frequency      Percent
+                        ------------------------------------------------------------------------
+                        Not Verified                 14       46.67            14        46.67
+                        Source Verified               8       26.67            22        73.33
+                        Verified                      8       26.67            30       100.00
+
+                                                   The Jenner System            07:15 Wednesday, December 30, 2026    37
+
+     cnt
+--------
+      30
+
+                                                   The Jenner System            07:15 Wednesday, December 30, 2026    38
+
+                                                  The MEANS Procedure
+
+                                             Analysis Variable : annual_inc
+
+                            N            Mean         Std Dev         Minimum         Maximum
+                           ------------------------------------------------------------------
+                           30        69640.91        36927.84        19603.15       133189.50
+                           ------------------------------------------------------------------
+
+
+                                                   The Jenner System            07:15 Wednesday, December 30, 2026    39
+
+                                                  The MEANS Procedure
+
+                                           Analysis Variable : acc_now_delinq
+
+                            N            Mean         Std Dev         Minimum         Maximum
+                           ------------------------------------------------------------------
+                           30       0.2333333       0.4301831               0       1.0000000
+                           ------------------------------------------------------------------
+
+
+                                                   The Jenner System            07:15 Wednesday, December 30, 2026    40
+
+                                                  The MEANS Procedure
+
+                                            Analysis Variable : delinq_2yrs
+
+                            N            Mean         Std Dev         Minimum         Maximum
+                           ------------------------------------------------------------------
+                           30       1.7333333       1.2847469               0       4.0000000
+                           ------------------------------------------------------------------
+
+
+                                                   The Jenner System            07:15 Wednesday, December 30, 2026    41
+
+                                                  The MEANS Procedure
+
+                                       Analysis Variable : mnths_earliest_cr_line
+
+                            N            Mean         Std Dev         Minimum         Maximum
+                           ------------------------------------------------------------------
+                           30     223.0000000      92.6361068      88.0000000     360.0000000
+                           ------------------------------------------------------------------
+
+
+                                                   The Jenner System            07:15 Wednesday, December 30, 2026    42
+
+                                                  The MEANS Procedure
+
+                                             Analysis Variable : emp_length
+
+                            N            Mean         Std Dev         Minimum         Maximum
+                           ------------------------------------------------------------------
+                           30       5.3666667       3.4489712               0      10.0000000
+                           ------------------------------------------------------------------
+
+
+                                                   The Jenner System            07:15 Wednesday, December 30, 2026    43
+
+                                                  The MEANS Procedure
+
+                                           Analysis Variable : inq_last_6mths
+
+                            N            Mean         Std Dev         Minimum         Maximum
+                           ------------------------------------------------------------------
+                           30       2.9666667       2.6324675               0       7.0000000
+                           ------------------------------------------------------------------
+
+
+                                                   The Jenner System            07:15 Wednesday, December 30, 2026    44
+
+                                                  The MEANS Procedure
+
+                                              Analysis Variable : open_acc
+
+                            N            Mean         Std Dev         Minimum         Maximum
+                           ------------------------------------------------------------------
+                           30      17.4000000       9.1372674       1.0000000      30.0000000
+                           ------------------------------------------------------------------
+
+
+                                                   The Jenner System            07:15 Wednesday, December 30, 2026    45
+
+                                                  The MEANS Procedure
+
+                                              Analysis Variable : pub_rec
+
+                            N            Mean         Std Dev         Minimum         Maximum
+                           ------------------------------------------------------------------
+                           30       1.7333333       1.8925140               0       5.0000000
+                           ------------------------------------------------------------------
+
+
+                                                   The Jenner System            07:15 Wednesday, December 30, 2026    46
+
+                                                  The MEANS Procedure
+
+                                             Analysis Variable : total_acc
+
+                            N            Mean         Std Dev         Minimum         Maximum
+                           ------------------------------------------------------------------
+                           30      28.0666667      16.5840250       5.0000000      54.0000000
+                           ------------------------------------------------------------------
+

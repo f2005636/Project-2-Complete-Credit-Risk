@@ -1,0 +1,77 @@
+                                                   The Jenner System            07:15 Wednesday, December 30, 2026     1
+
+                                                 The CONTENTS Procedure
+
+                       Data Set Name        LIB.LOAN_DATA_2015        Observations          80
+                       Member Type          DATA                      Variables             19
+                       Engine               PARQUET                   Indexes               0
+                       Created              12/30/2026 07:15:35       Observation Length    360
+                       Last Modified        12/30/2026 07:15:35       Deleted Observations  0
+                       Protection                                     Compressed            CHAR
+                       Data Set Type                                  Reuse Space           NO
+                       Label                                          Point to Observations YES
+                       Encoding             utf-8  Unicode (UTF-8)    Sorted                NO
+
+
+                                            Engine/Host Dependent Information
+
+                                     Data Set Page Size  32768
+                                     Max Obs per Page    90
+                                     Filename            ././loan_data_2015.parquet
+                                     Release Created     1.5.150
+                                     Host Created        LINUX
+                                     Inode Number        2067630
+                                     Access Permission   rw-r--r--
+                                     File Size (bytes)   14518
+
+
+                                      Alphabetic List of Variables and Attributes
+
+                                      #    Variable                    Type    Len
+
+                                      8    addr_state                  Char     20
+                                     10    emp_length                  Char     20
+                                     19    f_acc_now_delinq            Char     20
+                                     13    f_annual_inc                Char     20
+                                     15    f_dti                       Char     20
+                                     18    f_inq_last_6mths            Char     20
+                                     12    f_int_rate                  Char     20
+                                     17    f_mnths_earliest_cr_line    Char     20
+                                     11    f_mnths_issue_d             Char     20
+                                     14    f_mths_since_last_delinq    Char     20
+                                     16    f_mths_since_last_record    Char     20
+                                      2    good_bad                    Num       8
+                                      3    grade                       Char     20
+                                      4    home_ownership              Char     20
+                                      1    id                          Num       8
+                                      6    initial_list_status         Char     20
+                                      7    purpose                     Char     20
+                                      9    term                        Char     20
+                                      5    verification_status         Char     20
+
+
+                                                   The Jenner System            07:15 Wednesday, December 30, 2026     2
+
+score_bin          cnt
+----------------------
+score <= 350         1
+score <= 400         3
+score <= 450        18
+score <= 500        25
+score <= 550        15
+score <= 600        21
+score <= 650        15
+score <= 700         2
+
+                                                   The Jenner System            07:15 Wednesday, December 30, 2026     3
+
+score_bin          cnt
+----------------------
+score <= 350         1
+score <= 400         2
+score <= 450        13
+score <= 500        17
+score <= 550        16
+score <= 600        19
+score <= 650        10
+score <= 700         2

@@ -1,0 +1,21 @@
+{
+  "_captured_at": "2026-12-30T07:15:41.119291Z",
+  "_captured_run_id": "r_e67282d471644151a3b6237d1ebeb417",
+  "status": "ok",
+  "exit_code": 1,
+  "log_contains": [
+    "NOTE: The data set LIB.LOAN_DATA_2007_2014_TRAIN has 100 observations and 19 variables.",
+    "NOTE: The data set LIB.LOAN_DATA_2015_TRAIN has 60 observations and 19 variables.",
+    "NOTE: The data set WORK.ALL_VAR has 4 observations and 2 variables.",
+    "NOTE: There were 16 observations read from the data set WORK.ALL_VAR.",
+    "NOTE: The data set WORK.ALL_VAR has 17 observations and 2 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_errors": [],
+    "runtime_errors": []
+  }
+}

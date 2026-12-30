@@ -1,0 +1,21 @@
+{
+  "_captured_at": "2026-12-30T07:15:33.243578Z",
+  "_captured_run_id": "r_01563a97253a4d038001661112dc8ba0",
+  "status": "ok",
+  "exit_code": 1,
+  "log_contains": [
+    "NOTE: The data set LIB.LOAN_DATA_2007_2014_TRAIN has 79 observations and 29 variables.",
+    "NOTE: The data set LIB.LOAN_DATA_2007_2014_TEST has 20 observations and 29 variables.",
+    "NOTE: Table WORK.ANNUAL_INC created, with 50 rows and 7 columns.",
+    "NOTE: There were 20 observations read from the data set LIB.LOAN_DATA_2015_TEST.",
+    "NOTE: The data set LIB.LOAN_DATA_2015_TEST has 20 observations and 43 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_errors": [],
+    "runtime_errors": []
+  }
+}
